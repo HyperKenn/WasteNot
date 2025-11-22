@@ -224,14 +224,14 @@ INSERT INTO Users(Name, Address, Email) VALUES ('Brian Lee', '22 King Edward Ave
 INSERT INTO Users(Name, Address, Email) VALUES ('Catherine Smith', '89 Broadway Road, New York', 'catherine.smith@yahoo.com');
 INSERT INTO Users(Name, Address, Email) VALUES ('David Kim', '45 Granville St, Vancouver', 'david.kim@gmail.com');
 INSERT INTO Users(Name, Address, Email) VALUES ('Emma Brown', '300 Sunset Blvd, Los Angeles', 'emma.brown@outlook.com');
-
+INSERT INTO Users(Name, Address, Email) VALUES ('Extra', '300 Sunset Blvd, Los Angeles', 'extra@mail.com');
 
 -- Store
 INSERT INTO Store(Name, Address, Contact) VALUES ('GreenGrocer', '101 Market Street, Seattle', '+12065551234');
 INSERT INTO Store(Name, Address, Contact) VALUES ('FreshMart', '505 Granville St, Vancouver', '+16045552345');
 INSERT INTO Store(Name, Address, Contact) VALUES ('UrbanEats', '88 Robson St, Vancouver', '+16045559876');
 INSERT INTO Store(Name, Address, Contact) VALUES ('DailyHarvest', '77 Queen St, Toronto', '+14165553456');
-INSERT INTO Store(Name, Address, Contact) VALUES ('Nature’s Basket', '42 Orchard Rd, San Francisco', '+14155556789');
+INSERT INTO Store(Name, Address, Contact) VALUES ('Nature''s Basket', '42 Orchard Rd, San Francisco', '+14155556789');
 
 
 -- Utensil
@@ -319,6 +319,7 @@ INSERT INTO DonateTo(UserEmail, IngredientName, ServiceID, DonationDate, Quantit
 INSERT INTO DonateTo(UserEmail, IngredientName, ServiceID, DonationDate, Quantity, Unit) VALUES ('catherine.smith@yahoo.com', 'Tomato', 3, '05-OCT-2025', 4, 'kg');
 INSERT INTO DonateTo(UserEmail, IngredientName, ServiceID, DonationDate, Quantity, Unit) VALUES ('david.kim@gmail.com', 'Beef', 4, '07-OCT-2025', 2, 'kg');
 INSERT INTO DonateTo(UserEmail, IngredientName, ServiceID, DonationDate, Quantity, Unit) VALUES ('emma.brown@outlook.com', 'Carrot', 5, '09-OCT-2025', 5, 'kg');
+INSERT INTO DonateTo(UserEmail, IngredientName, ServiceID, DonationDate, Quantity, Unit) VALUES ('extra@mail.com', 'Tomato', 3, '11-OCT-2025', 6, 'kg');
 
 -- DistributeTo
 INSERT INTO DistributeTo(ServiceID, FacilityID) VALUES (1, 1);
@@ -332,14 +333,14 @@ INSERT INTO SoldAt(IngredientName, StoreName, StoreAddress, Price, Availability)
 INSERT INTO SoldAt(IngredientName, StoreName, StoreAddress, Price, Availability) VALUES ('Chicken Breast', 'FreshMart', '505 Granville St, Vancouver', 8.99, 1);
 INSERT INTO SoldAt(IngredientName, StoreName, StoreAddress, Price, Availability) VALUES ('Beef', 'UrbanEats', '88 Robson St, Vancouver', 12.50, 1);
 INSERT INTO SoldAt(IngredientName, StoreName, StoreAddress, Price, Availability) VALUES ('Tomato', 'DailyHarvest', '77 Queen St, Toronto', 2.20, 1);
-INSERT INTO SoldAt(IngredientName, StoreName, StoreAddress, Price, Availability) VALUES ('Carrot', 'Nature’s Basket', '42 Orchard Rd, San Francisco', 2.00, 1);
+INSERT INTO SoldAt(IngredientName, StoreName, StoreAddress, Price, Availability) VALUES ('Carrot', 'Nature''s Basket', '42 Orchard Rd, San Francisco', 2.00, 1);
 
 -- Sells
 INSERT INTO Sells(StoreName, StoreAddress, UtensilName, UtensilMaterial) VALUES ('GreenGrocer', '101 Market Street, Seattle', 'Spoon', 'Stainless Steel');
 INSERT INTO Sells(StoreName, StoreAddress, UtensilName, UtensilMaterial) VALUES ('FreshMart', '505 Granville St, Vancouver', 'Fork', 'Plastic');
 INSERT INTO Sells(StoreName, StoreAddress, UtensilName, UtensilMaterial) VALUES ('UrbanEats', '88 Robson St, Vancouver', 'Knife', 'Bamboo');
 INSERT INTO Sells(StoreName, StoreAddress, UtensilName, UtensilMaterial) VALUES ('DailyHarvest', '77 Queen St, Toronto', 'Chopsticks', 'Wood');
-INSERT INTO Sells(StoreName, StoreAddress, UtensilName, UtensilMaterial) VALUES ('Nature’s Basket', '42 Orchard Rd, San Francisco', 'Plate', 'Ceramic');
+INSERT INTO Sells(StoreName, StoreAddress, UtensilName, UtensilMaterial) VALUES ('Nature''s Basket', '42 Orchard Rd, San Francisco', 'Plate', 'Ceramic');
 
 -- Uses
 INSERT INTO Uses(FoodName, UtensilName, UtensilMaterial) VALUES ('Spaghetti Bolognese', 'Fork', 'Plastic');
