@@ -168,6 +168,14 @@ async function getAllFoods() {
     });
 }
 
+async function getAllUtensil() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute('SELECT * FROM Utensil');
+        return result.rows;
+    });
+}
+
+
 async function getAllRecipes() {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute('SELECT * FROM Recipe');
@@ -196,9 +204,86 @@ async function getAllAidFacilities() {
     });
 }
 
+async function getAllHomelessShelter() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute('SELECT * FROM HomelessShelter');
+        return result.rows;
+    });
+}
+
+async function getAllOrphanageFacility() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute('SELECT * FROM OrphanageFacility');
+        return result.rows;
+    });
+}
+
+async function getAllNursingHome() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute('SELECT * FROM NursingHome');
+        return result.rows;
+    });
+}
+
 async function getAllDonateTo() {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute('SELECT * FROM DonateTo');
+        return result.rows;
+    });
+}
+
+async function getAllNutritionTypes() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute('SELECT * FROM NutritionTypes');
+        return result.rows;
+    });
+}
+
+async function getAllIngredientNutrition() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute('SELECT * FROM IngredientNutrition');
+        return result.rows;
+    });
+}
+
+async function getAllDistributeTo() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute('SELECT * FROM DistributeTo');
+        return result.rows;
+    });
+}
+
+async function getAllSoldAt() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute('SELECT * FROM SoldAt');
+        return result.rows;
+    });
+}
+
+async function getAllSells() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute('SELECT * FROM Sells');
+        return result.rows;
+    });
+}
+
+async function getAllUses() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute('SELECT * FROM Uses');
+        return result.rows;
+    });
+}
+
+async function getAllUsedIn() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute('SELECT * FROM UsedIn');
+        return result.rows;
+    });
+}
+
+async function getAllFavorites() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute('SELECT * FROM Favorites');
         return result.rows;
     });
 }
@@ -245,6 +330,20 @@ async function createRecipe(recipeID, foodName, instructions, difficulty) {
         return await connection.execute(
             sql,
             { recipeID, foodName, instructions, difficulty },
+            { autoCommit: true }
+        );
+    });
+}
+
+async function createUtensil(name, material, sustainable) {
+    return await withOracleDB(async (connection) => {
+        const sql = `
+            INSERT INTO Utensil(Name, Material, IsSustainable) 
+            VALUES (:name, :material, :sustainable)
+        `;
+        return await connection.execute(
+            sql,
+            { name, material, sustainable},
             { autoCommit: true }
         );
     });
@@ -302,22 +401,174 @@ async function createDonateTo(userEmail, ingredientName, serviceID, date, quanti
     });
 }
 
-// QUERIES 
-// You are expected to implement ten queries, specified below.
+async function createHomelessShelter(facilityID, isRehabilitationProvided) {
+    return await withOracleDB(async (connection) => {
+        const sql = `
+            INSERT INTO HomelessShelter(FacilityID, IsRehabilitationProvided)
+            VALUES (:facilityID, :isRehabilitationProvided)
+        `;
+        return await connection.execute(
+            sql,
+            { facilityID, isRehabilitationProvided },
+            { autoCommit: true }
+        );
+    });
+}
+
+async function createOrphanageFacility(facilityID, minimumAge, maximumAge, isEducationProvided, numberOfStaff) {
+    return await withOracleDB(async (connection) => {
+        const sql = `
+            INSERT INTO OrphanageFacility(FacilityID, MinimumAge, MaximumAge, IsEducationProvided, NumberOfStaff)
+            VALUES (:facilityID, :minimumAge, :maximumAge, :isEducationProvided, :numberOfStaff)
+        `;
+        return await connection.execute(
+            sql,
+            { facilityID, minimumAge, maximumAge, isEducationProvided, numberOfStaff },
+            { autoCommit: true }
+        );
+    });
+}
+
+async function createNursingHome(facilityID, numberOfDoctors, numberOfNurses, minimumAge) {
+    return await withOracleDB(async (connection) => {
+        const sql = `
+            INSERT INTO NursingHome(FacilityID, NumberOfDoctors, NumberOfNurses, MinimumAge)
+            VALUES (:facilityID, :numberOfDoctors, :numberOfNurses, :minimumAge)
+        `;
+        return await connection.execute(
+            sql,
+            { facilityID, numberOfDoctors, numberOfNurses, minimumAge },
+            { autoCommit: true }
+        );
+    });
+}
+
+async function createNutritionType(ingredientName, fat, protein, carbs, sodium, potassium) {
+    return await withOracleDB(async (connection) => {
+        const sql = `
+            INSERT INTO NutritionTypes(IngredientName, FatInMg, ProteinInMg, CarbohydrateInMg, SodiumInMg, PotassiumInMg)
+            VALUES (:ingredientName, :fat, :protein, :carbs, :sodium, :potassium)
+        `;
+        return await connection.execute(
+            sql,
+            { ingredientName, fat, protein, carbs, sodium, potassium },
+            { autoCommit: true }
+        );
+    });
+}
+
+async function createIngredientNutrition(ingredientName, quantity, unit) {
+    return await withOracleDB(async (connection) => {
+        const sql = `
+            INSERT INTO IngredientNutrition(IngredientName, Quantity, Unit)
+            VALUES (:ingredientName, :quantity, :unit)
+        `;
+        return await connection.execute(
+            sql,
+            { ingredientName, quantity, unit },
+            { autoCommit: true }
+        );
+    });
+}
+
+async function createDistributeTo(serviceID, facilityID) {
+    return await withOracleDB(async (connection) => {
+        const sql = `
+            INSERT INTO DistributeTo(ServiceID, FacilityID)
+            VALUES (:serviceID, :facilityID)
+        `;
+        return await connection.execute(sql, { serviceID, facilityID }, { autoCommit: true });
+    });
+}
+
+async function createSoldAt(ingredientName, storeName, storeAddress, price, availability) {
+    return await withOracleDB(async (connection) => {
+        const sql = `
+            INSERT INTO SoldAt(IngredientName, StoreName, StoreAddress, Price, Availability)
+            VALUES (:ingredientName, :storeName, :storeAddress, :price, :availability)
+        `;
+        return await connection.execute(
+            sql,
+            { ingredientName, storeName, storeAddress, price, availability },
+            { autoCommit: true }
+        );
+    });
+}
+
+async function createSells(storeName, storeAddress, utensilName, utensilMaterial) {
+    return await withOracleDB(async (connection) => {
+        const sql = `
+            INSERT INTO Sells(StoreName, StoreAddress, UtensilName, UtensilMaterial)
+            VALUES (:storeName, :storeAddress, :utensilName, :utensilMaterial)
+        `;
+        return await connection.execute(
+            sql,
+            { storeName, storeAddress, utensilName, utensilMaterial },
+            { autoCommit: true }
+        );
+    });
+}
+
+async function createUses(foodName, utensilName, utensilMaterial) {
+    return await withOracleDB(async (connection) => {
+        const sql = `
+            INSERT INTO Uses(FoodName, UtensilName, UtensilMaterial)
+            VALUES (:foodName, :utensilName, :utensilMaterial)
+        `;
+        return await connection.execute(
+            sql,
+            { foodName, utensilName, utensilMaterial },
+            { autoCommit: true }
+        );
+    });
+}
+
+async function createUsedIn(ingredientName, recipeID, foodName, unit, quantity) {
+    return await withOracleDB(async (connection) => {
+        const sql = `
+            INSERT INTO UsedIn(IngredientName, RecipeID, FoodName, Unit, Quantity)
+            VALUES (:ingredientName, :recipeID, :foodName, :unit, :quantity)
+        `;
+        return await connection.execute(
+            sql,
+            { ingredientName, recipeID, foodName, unit, quantity },
+            { autoCommit: true }
+        );
+    });
+}
+
+async function createFavorite(userEmail, recipeID, foodName) {
+    return await withOracleDB(async (connection) => {
+        const sql = `
+            INSERT INTO Favorites(UserEmail, RecipeID, FoodName)
+            VALUES (:userEmail, :recipeID, :foodName)
+        `;
+        return await connection.execute(
+            sql,
+            { userEmail, recipeID, foodName },
+            { autoCommit: true }
+        );
+    });
+}
+
+
+
+// QUERIES for grading 
 
 // 1. INSERT – using DonateTo (relation with FKs)
 async function insertDonation(data) {
     // data: { UserEmail, IngredientName, ServiceID, Date, Quantity, Unit }
-    return await withOracleDB(async (connection) => {
-        const sql = `
-            INSERT INTO DonateTo(UserEmail, IngredientName, ServiceID, Date, Quantity, Unit)
-            VALUES (:UserEmail, :IngredientName, :ServiceID, :Date, :Quantity, :Unit)
-        `;
-        return await connection.execute(sql, data, { autoCommit: true });
-    });
+    return createDonateTo(
+        data.UserEmail,
+        data.IngredientName,
+        data.ServiceID,
+        data.Date,
+        data.Quantity,
+        data.Unit
+    );
 }
 
-// 2. UPDATE – update the User Address (non-PK attribute)
+// 2. UPDATE – update User Address (non-PK attribute)
 async function updateUserAddress(email, newAddress) {
     return await withOracleDB(async (connection) => {
         const sql = `
@@ -346,14 +597,14 @@ async function deleteDonation(userEmail, ingredientName, serviceID) {
     });
 }
 
-// 4️. SELECTION – example: IngredientNutrition with WHERE statement
+// 4️. SELECTION – example: IngredientNutrition with complex WHERE
 async function selectIngredientsWithFilter(minQuantity, unit) {
     return await withOracleDB(async (connection) => {
         const sql = `
             SELECT IngredientName, Quantity, Unit
             FROM IngredientNutrition
             WHERE Quantity > :minQuantity
-            AND Unit = :unit
+              AND Unit = :unit
         `;
         const result = await connection.execute(sql, { minQuantity, unit });
         return result.rows;
@@ -376,13 +627,13 @@ async function projectStoresBasic() {
 async function joinDonationsWithService() {
     return await withOracleDB(async (connection) => {
         const sql = `
-            SELECT  d.UserEmail,
-                    d.IngredientName,
-                    d.Quantity,
-                    d.Unit,
-                    s.ServiceID,
-                    s.Name AS ServiceName,
-                    s.Address AS ServiceAddress
+            SELECT d.UserEmail,
+                   d.IngredientName,
+                   d.Quantity,
+                   d.Unit,
+                   s.ServiceID,
+                   s.Name AS ServiceName,
+                   s.Address AS ServiceAddress
             FROM DonateTo d
             JOIN CommunityService s ON d.ServiceID = s.ServiceID
         `;
@@ -395,9 +646,9 @@ async function joinDonationsWithService() {
 async function query7() {
     return await withOracleDB(async (connection) => {
         const sql = `
-            SELECT  ServiceID,
-                    COUNT(*) AS DonationCount,
-                    SUM(Quantity) AS TotalQuantity
+            SELECT ServiceID,
+                   COUNT(*) AS DonationCount,
+                   SUM(Quantity) AS TotalQuantity
             FROM DonateTo
             GROUP BY ServiceID
             ORDER BY DonationCount DESC
@@ -411,8 +662,8 @@ async function query7() {
 async function query8(threshold) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            SELECT  ServiceID,
-                    COUNT(*) AS DonationCount
+            SELECT ServiceID,
+                   COUNT(*) AS DonationCount
             FROM DonateTo
             GROUP BY ServiceID
             HAVING COUNT(*) > :threshold
@@ -427,8 +678,8 @@ async function query8(threshold) {
 async function query9() {
     return await withOracleDB(async (connection) => {
         const sql = `
-            SELECT  ServiceID,
-                    SUM(Quantity) AS TotalQuantity
+            SELECT ServiceID,
+                   SUM(Quantity) AS TotalQuantity
             FROM DonateTo
             GROUP BY ServiceID
             HAVING SUM(Quantity) > (
@@ -473,30 +724,57 @@ module.exports = {
     updateNameDemotable,
     countDemotable,
 
-    // project helpers
+    // extra helpers
     getAllUsers,
     getAllIngredients,
     getAllFoods,
+    getAllUtensil,
     getAllRecipes,
     getAllStores,
     getAllCommunityServices,
     getAllAidFacilities,
+    getAllHomelessShelter,
+    getAllOrphanageFacility,
+    getAllNursingHome,
     getAllDonateTo,
+    getAllNutritionTypes,
+    getAllIngredientNutrition,
+    getAllDistributeTo,
+    getAllSoldAt,
+    getAllSells,
+    getAllUses,
+    getAllUsedIn,
+    getAllFavorites,
     createUser,
     createIngredient,
     createFood,
     createRecipe,
+    createUtensil,
     createStore,
     createCommunityService,
     createAidFacility,
     createDonateTo,
+    createHomelessShelter,
+    createOrphanageFacility,
+    createNursingHome,
+    createNutritionType,
+    createIngredientNutrition,
+    createDistributeTo,
+    createSoldAt,
+    createSells,
+    createUses,
+    createUsedIn,
+    createFavorite,
 
+    // rubric 1–6
     insertDonation,
     updateUserAddress,
     deleteDonation,
     selectIngredientsWithFilter,
     projectStoresBasic,
     joinDonationsWithService,
+
+    // rubric 7–10
     query7,
     query8,
     query9,
