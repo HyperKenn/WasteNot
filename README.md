@@ -7,5 +7,5 @@ This project manages leftover food ingredients by helping users repurpose them i
 Figma: https://www.figma.com/design/LsKJwfXXLO3kUmK5DqkRkT/Untitled?node-id=0-1&t=UN7y8G4gxia3R6EE-1
 
 Jose
-Ivan Wijaya
+Ivan
 Keneth
