@@ -107,12 +107,24 @@
         </div>
         <div class="list-store-section">
             <h1>Store List</h1>
-            <div id="list-store-table"></div>
+            <div>
+                <input type="checkbox" id="store-name-checkbox"> Name
+                <input type="checkbox" name="" id="store-address-checkbox"> Address
+                <input type="checkbox" name="" id="store-contact-checkbox"> Contact
+            </div>
+            <div>
+                <button onclick="fetchAndDisplayStoreProjection()">Show Stores</button>
+            </div>
+            <table id="list-store-table">
+                <thead></thead>
+                <tbody></tbody>
+            </table>
         </div>
     </div>
 
     <!-- ===================================================================================== -->
     <!-- External JavaScript file that contains the functionality/logic for the operations above. -->
     <script src="scripts.js"></script>
+    <script src="store-and-utensil.js"></script>
 </body>
 </html>

@@ -74,6 +74,11 @@ router.get('/get-all-donate-to', async (req, res) => {
     res.json({data: tableContent});
 });
 
+router.get('/get-all-store', async (req, res) => {
+    const tableContent = await appService.getAllStores();
+    res.json({data: tableContent});
+});
+
 router.post("/create-user", async (req, res) => {
     const { name, address, email } = req.body;
     const insertResult = await appService.createUser(name, address, email);
@@ -123,6 +128,13 @@ router.post("/update-user-email", async (req, res) => {
         res.status(500).json({ success: false });
     }
 });
+
+router.get("/get-store-projection", async (req, res) => {
+    const rawVariables = req.query.vars || "";
+    const variableArray = rawVariables.split(",").filter(v => v.trim() !== "");
+    const projectionResult = await appService.getStoreProjection(variableArray);
+    res.json({data: projectionResult});
+})
 
 // CPSC304 REQUIRED Grading Queries
 

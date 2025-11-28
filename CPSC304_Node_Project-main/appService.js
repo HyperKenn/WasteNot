@@ -675,6 +675,16 @@ async function updateUserEmail(email, newEmail) {
     });
 }
 
+async function getStoreProjection(variables) {
+    return await withOracleDB(async (connection) => {
+        const projectionVariables = variables.join(",");
+        const result = await connection.execute(`SELECT ${projectionVariables} FROM STORE`);
+        return result.rows;
+    }).catch(() => {
+        return [];
+    });
+}
+
 
 // QUERIES for grading 
 
@@ -691,11 +701,12 @@ async function insertDonation(data) {
     );
 }
 
+// TODO
 // 2. UPDATE – update User Address (non-PK attribute)
 async function updateUserAddressQuery(email, newAddress) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            UPDATE "User"
+            UPDATE USERS
             SET Address = :newAddress
             WHERE Email = :email
         `;
@@ -703,6 +714,7 @@ async function updateUserAddressQuery(email, newAddress) {
     });
 }
 
+// TODO
 // 3. DELETE – delete one donation (composite PK)
 async function deleteDonation(userEmail, ingredientName, serviceID) {
     return await withOracleDB(async (connection) => {
@@ -891,6 +903,7 @@ module.exports = {
     updateUserName,
     updateUserAddress,
     updateUserEmail,
+    getStoreProjection,
 
     // rubric 1–6
     insertDonation,
