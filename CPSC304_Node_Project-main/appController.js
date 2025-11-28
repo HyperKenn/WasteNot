@@ -84,6 +84,17 @@ router.get('/get-all-store', async (req, res) => {
     res.json({data: tableContent});
 });
 
+router.get('/get-all-nutrition-types', async (req, res) => {
+    const tableContent = await appService.getAllNutritionTypes();
+    res.json({data: tableContent});
+});
+
+router.post('/get-selection-nutrition-types', async (req, res) => {
+    const { query } = req.body;
+    const tableContent = await appService.getSelectionNutritionTypes(query);
+    res.json({data: tableContent});
+});
+
 router.post("/create-user", async (req, res) => {
     const { name, address, email } = req.body;
     const insertResult = await appService.createUser(name, address, email);

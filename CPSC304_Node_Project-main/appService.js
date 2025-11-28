@@ -732,6 +732,22 @@ async function deleteStore(name, address) {
     });
 }
 
+async function getSelectionNutritionTypes(query) {
+    return await withOracleDB(async (connection) => {
+        const url = `SELECT IngredientName, FatInMg, ProteinInMg, SodiumInMg, CarbohydrateInMg, PotassiumInMg FROM NUTRITIONTYPES WHERE ${query}`;
+        console.log(url);
+        const result = await connection.execute(
+            url,
+            [],
+            { autoCommit: true }
+        )
+
+        return result.rows;
+    }).catch(() => {
+        return []
+    })
+}
+
 
 // QUERIES for grading 
 
@@ -785,6 +801,19 @@ async function selectIngredientsWithFilter(minQuantity, unit) {
             FROM IngredientNutrition
             WHERE Quantity > :minQuantity
               AND Unit = :unit
+        `;
+        const result = await connection.execute(sql, { minQuantity, unit });
+        return result.rows;
+    });
+}
+
+async function selectIngredientsWithNutrition(fatInMg, sodiumInMg) {
+    return await withOracleDB(async (connection) => {
+        const sql = `
+            SELECT IngredientName, FatInMg, ProteinInMg, CarbohydrateInMg, SodiumInMg, PottasiumInMg
+            FROM NUTRITIONTYPES
+            WHERE FatInMg > :fatinMg
+              AND SodiumInMg = :sodiumInMg
         `;
         const result = await connection.execute(sql, { minQuantity, unit });
         return result.rows;
@@ -952,12 +981,14 @@ module.exports = {
     deleteUser,
     getStoreProjection,
     deleteStore,
+    getSelectionNutritionTypes,
 
     // rubric 1–6
     insertDonation,
     updateCommunityAddressQuery,
     deleteStoreQuery,
     selectIngredientsWithFilter,
+    selectIngredientsWithNutrition,
     projectStoresBasic,
     joinDonationsWithService,
 
