@@ -104,6 +104,60 @@
         </div>
     </div>
 
+    <hr>
+
+    <div class="donate-to-section">
+        <div class ="add-remove-donate-to-section">
+            <div class="add-donate-to-section">
+                <h1 class="add-donate-to-title-text">Add Donation</h1>
+                <div>
+                    <form id="add-donate-to-form">
+                        <p>Email</p>
+                        <input type="text" id="new-donate-to-email" placeholder="Email"> <br><br>
+
+                        <p>Ingredient name</p>
+                        <input type="text" id="new-donate-to-ingredient" placeholder="e.g. Cabbage"> <br><br>
+
+                        <p>Community Service ID</p>
+                        <input type="text" id="new-donate-to-id" placeholder="ID"> <br><br>
+
+                        <p>Date</p>
+                        <input type="text" id="new-donate-to-date" placeholder="e.g. 03-OCT-2025"> <br><br>
+
+                        <p>Quantity</p>
+                        <input type="text" id="new-donate-to-quantity" placeholder="e.g. 2.5"> <br><br>
+
+                        <p>Unit</p>
+                        <input type="text" id="new-donate-to-unit" placeholder="e.g. kg"> <br><br>
+
+                        <button type="submit" class="add-donate-to-button">Add Donation</button>
+                    </form>
+                </div>
+            </div>
+            <div class="remove-donate-to-section">
+                <h1 class="remove-donate-to-title-text">Remove Donation</h1>
+                <div class="remove-donate-to-form">
+                    <form>
+                        <p>Facility ID</p>
+                        <input type="text" id="del-donate-to-id" placeholder="ID"> <br><br>
+
+                        <button type="submit" class="remove-donate-to-button">Remove Donation</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="list-donate-to-section">
+            <h1>Donation List</h1>
+            <div>
+                <button onclick="fetchAndDisplayDonations()">Show Donations</button>
+            </div>
+            <table id="list-donate-to-table">
+                <thead></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
     <!-- ===================================================================================== -->
     <!-- External JavaScript file that contains the functionality/logic for the operations above. -->
     <script src="scripts.js"></script>

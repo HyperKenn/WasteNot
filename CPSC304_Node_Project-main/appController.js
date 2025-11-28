@@ -69,9 +69,24 @@ router.get('/get-all-users', async (req, res) => {
     res.json({data: tableContent});
 });
 
+router.get('/get-all-donate-to', async (req, res) => {
+    const tableContent = await appService.getAllDonateTo();
+    res.json({data: tableContent});
+});
+
 router.post("/create-user", async (req, res) => {
     const { name, address, email } = req.body;
     const insertResult = await appService.createUser(name, address, email);
+    if (insertResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+router.post("/create-donate-to", async (req, res) => {
+    const { userEmail, ingredientName, serviceID, donationDate, quantity, unit } = req.body;
+    const insertResult = await appService.createDonateTo(userEmail, ingredientName, serviceID, donationDate, quantity, unit);
     if (insertResult) {
         res.json({ success: true });
     } else {

@@ -445,15 +445,15 @@ async function createAidFacility(facilityID, name, capacity, contact, address, c
     });
 }
 
-async function createDonateTo(userEmail, ingredientName, serviceID, date, quantity, unit) {
+async function createDonateTo(userEmail, ingredientName, serviceID, donationDate, quantity, unit) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO DONATETO(UserEmail, IngredientName, ServiceID, Date, Quantity, Unit)
-            VALUES (:userEmail, :ingredientName, :serviceID, :date, :quantity, :unit)
+            INSERT INTO DONATETO(UserEmail, IngredientName, ServiceID, DonationDate, Quantity, Unit)
+            VALUES (:userEmail, :ingredientName, :serviceID, :donationDate, :quantity, :unit)
         `;
         return await connection.execute(
             sql,
-            { userEmail, ingredientName, serviceID, date, quantity, unit },
+            { userEmail, ingredientName, serviceID, donationDate, quantity, unit },
             { autoCommit: true }
         );
     }).catch(() => {

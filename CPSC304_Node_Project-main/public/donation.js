@@ -105,3 +105,72 @@ function updateForm(type) {
         `;
     }
 }
+
+// Fetches data from the user table and displays it.
+async function fetchAndDisplayDonations() {
+    const tableElement = document.getElementById('list-donate-to-table');
+    const tableBody = tableElement.querySelector('tbody');
+
+    const response = await fetch('/get-all-donate-to', {
+        method: 'GET'
+    });
+
+    const responseData = await response.json();
+    const demotableContent = responseData.data;
+
+    // Always clear old, already fetched data before new fetching process.
+    if (tableBody) {
+        tableBody.innerHTML = '';
+    }
+
+    demotableContent.forEach(user => {
+        const row = tableBody.insertRow();
+        user.forEach((field, index) => {
+            const cell = row.insertCell(index);
+            cell.textContent = field;
+        });
+    });
+}
+
+// Inserts new records into the user table.
+async function insertDonateTo(event) {
+    event.preventDefault();
+
+    const emailValue = document.getElementById('new-donate-to-email').value;
+    const ingredientNameValue = document.getElementById('new-donate-to-ingredient').value;
+    const communityServiceIDValue = document.getElementById('new-donate-to-id').value;
+    const dateValue = document.getElementById('new-donate-to-date').value;
+    const quantityValue = document.getElementById('new-donate-to-quantity').value;
+    const unitValue = document.getElementById('new-donate-to-unit').value;
+
+
+    const response = await fetch('/create-donate-to', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            userEmail: emailValue,
+            ingredientName: ingredientNameValue,
+            serviceID: communityServiceIDValue,
+            donationDate: dateValue,
+            quantity: quantityValue,
+            unit: unitValue
+        })
+    });
+
+    const responseData = await response.json();
+    // const messageElement = document.getElementById('insertResultMsg');
+
+    if (responseData.success) {
+        // messageElement.textContent = "Data inserted successfully!";
+        fetchAndDisplayDonations();
+    } else {
+        // messageElement.textContent = "Error inserting data!";
+    }
+}
+
+window.onload = () => {
+    checkDbConnection();
+    document.getElementById("add-donate-to-form").addEventListener("submit", insertDonateTo);
+};
