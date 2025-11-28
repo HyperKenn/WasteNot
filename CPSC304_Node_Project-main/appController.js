@@ -69,6 +69,11 @@ router.get('/get-all-users', async (req, res) => {
     res.json({data: tableContent});
 });
 
+router.get('/get-all-community-service', async (req, res) => {
+    const tableContent = await appService.getAllCommunityServices();
+    res.json({data: tableContent});
+});
+
 router.get('/get-all-donate-to', async (req, res) => {
     const tableContent = await appService.getAllDonateTo();
     res.json({data: tableContent});
@@ -122,6 +127,16 @@ router.post("/update-user-address", async (req, res) => {
 router.post("/update-user-email", async (req, res) => {
     const { email, newEmail } = req.body;
     const updateResult = await appService.updateUserEmail(email, newEmail);
+    if (updateResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+router.post("/update-community-service", async (req, res) => {
+    const { oldID, newID, newName, newAddress } = req.body;
+    const updateResult = await appService.updateCommunityService(oldID, newID, newName, newAddress);
     if (updateResult) {
         res.json({ success: true });
     } else {

@@ -15,10 +15,15 @@ header {
     padding-bottom: 20px;
 }
 
-.community-service-section {
+.add-remove-community-service-section {
     display: flex;
     justify-content: center;
     gap: 150px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.list-community-service-section {
     text-align: center;
     margin-bottom: 40px;
 }
@@ -31,8 +36,7 @@ header {
 }
 
 .list-aid-facility-section {
-    display: flex;
-    justify-content: center;
+    text-align: center;
     margin-bottom: 40px;
 }
 

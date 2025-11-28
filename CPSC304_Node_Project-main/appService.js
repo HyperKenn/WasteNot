@@ -675,6 +675,25 @@ async function updateUserEmail(email, newEmail) {
     });
 }
 
+async function updateCommunityService(oldID, newID, newName, newAddress) {
+    let query = `UPDATE COMMUNITYSERVICE SET `;
+    if (newID) query += `ServiceID = ${newID} `;
+    if (newName) query += `Name = '${newName}' `;
+    if (newAddress) query += `Address = '${newAddress}' `;
+    query += `WHERE ServiceID=${oldID}`;
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            query,
+            [],
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    });
+}
+
 async function getStoreProjection(variables) {
     return await withOracleDB(async (connection) => {
         const projectionVariables = variables.join(",");
@@ -703,14 +722,14 @@ async function insertDonation(data) {
 
 // TODO
 // 2. UPDATE – update User Address (non-PK attribute)
-async function updateUserAddressQuery(email, newAddress) {
+async function updateCommunityAddressQuery(id, newName) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            UPDATE USERS
-            SET Address = :newAddress
-            WHERE Email = :email
+            UPDATE COMMUNITYSERVICE
+            SET Name = :newName
+            WHERE ServiceID = :id
         `;
-        return await connection.execute(sql, { email, newAddress }, { autoCommit: true });
+        return await connection.execute(sql, { id, newName }, { autoCommit: true });
     });
 }
 
@@ -903,11 +922,12 @@ module.exports = {
     updateUserName,
     updateUserAddress,
     updateUserEmail,
+    updateCommunityService,
     getStoreProjection,
 
     // rubric 1–6
     insertDonation,
-    updateUserAddressQuery,
+    updateCommunityAddressQuery,
     deleteDonation,
     selectIngredientsWithFilter,
     projectStoresBasic,

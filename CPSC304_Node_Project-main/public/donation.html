@@ -32,37 +32,59 @@
     <hr>
 
     <div class="community-service-section">
-        <div class="add-community-service-section">
-            <h1 class="add-community-service-title-text">Add Community Service</h1>
-            <div class="add-community-service-form">
-                <form>
-                    <p>Name</p>
-                    <input type="text" id="new-community-service-name" placeholder="Name"> <br><br>
-        
-                    <p>Address</p>
-                    <input type="text" id="new-community-service-address" placeholder=""> <br><br>
+        <div class="add-remove-community-service-section">
+            <div class="add-community-service-section">
+                <h1 class="add-community-service-title-text">Add Community Service</h1>
+                <div class="add-community-service-form">
+                    <form>
+                        <p>Name</p>
+                        <input type="text" id="new-community-service-name" placeholder="Name"> <br><br>
+            
+                        <p>Address</p>
+                        <input type="text" id="new-community-service-address" placeholder=""> <br><br>
 
-                    <p>Service ID</p>
-                    <input type="text" id="new-community-service-id" placeholder=""> <br><br>
-        
-                    <button type="submit" class="add-community-service-button">Add Community Service</button>
-                </form>
+                        <p>Service ID</p>
+                        <input type="text" id="new-community-service-id" placeholder=""> <br><br>
+            
+                        <button type="submit" class="add-community-service-button">Add Community Service</button>
+                    </form>
+                </div>
             </div>
-        </div>
-        <div class="remove-community-service-section">
-            <h1 class="remove-community-service-title-text">Remove Community Service</h1>
-            <div class="remove-community-service-form">
-                <form>
-                    <p>Service ID</p>
-                    <input type="text" id="del-community-service-id" placeholder=""> <br><br>
+            <div class="remove-community-service-section">
+                <h1 class="remove-community-service-title-text">Remove Community Service</h1>
+                <div class="remove-community-service-form">
+                    <form>
+                        <p>Service ID</p>
+                        <input type="text" id="del-community-service-id" placeholder=""> <br><br>
 
-                    <button type="submit" class="remove-community-service-button">Remove Community Service</button>
-                </form>
+                        <button type="submit" class="remove-community-service-button">Remove Community Service</button>
+                    </form>
+                </div>
+            </div>
+            <div class="update-community-service-section">
+                <h1 class="update-user-title-text">Update Community Service</h1>
+
+                <!-- <form class="update-user-form"> -->
+                    <p>Service ID</p>
+                    <input type="text" id="community-service-id-to-be-updated" placeholder="ID"> <br><br>
+        
+                    <input type="checkbox" id="community-service-id-checkbox"> ID
+                    <input type="checkbox" name="" id="community-service-name-checkbox"> Name
+                    <input type="checkbox" name="" id="community-service-address-checkbox"> Address
+    
+                    <div id="updateCommunityServiceFormFields"></div>
+                <!-- </form> -->
             </div>
         </div>
         <div class="list-community-service-section">
             <h1 class="list-community-service-title-text">Community Service List</h1>
-            <div id="list-community-service-table"></div>
+            <div>
+                <button onclick="fetchAndDisplayCommunityServices()">Show all community services</button>
+            </div>
+            <table id="list-community-service-table">
+                <thead></thead>
+                <tbody></tbody>
+            </table>
         </div>
     </div>
 

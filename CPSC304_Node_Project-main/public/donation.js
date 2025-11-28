@@ -132,6 +132,133 @@ async function fetchAndDisplayDonations() {
     });
 }
 
+// Fetches data from the user table and displays it.
+async function fetchAndDisplayCommunityServices() {
+    const tableElement = document.getElementById('list-community-service-table');
+    const tableBody = tableElement.querySelector('tbody');
+
+    const response = await fetch('/get-all-community-service', {
+        method: 'GET'
+    });
+
+    const responseData = await response.json();
+    const demotableContent = responseData.data;
+
+    // Always clear old, already fetched data before new fetching process.
+    if (tableBody) {
+        tableBody.innerHTML = '';
+    }
+
+    demotableContent.forEach(user => {
+        const row = tableBody.insertRow();
+        user.forEach((field, index) => {
+            const cell = row.insertCell(index);
+            cell.textContent = field;
+        });
+    });
+}
+
+const checkID = document.getElementById("community-service-id-checkbox");
+const checkName = document.getElementById("community-service-name-checkbox");
+const checkAddress = document.getElementById("community-service-address-checkbox");
+
+const updateCommunityServiceFormFields = document.getElementById("updateCommunityServiceFormFields");
+
+checkID.addEventListener("change", updateComServFormFields);
+checkName.addEventListener("change", updateComServFormFields);
+checkAddress.addEventListener("change", updateComServFormFields);
+
+function updateComServFormFields() {
+    updateCommunityServiceFormFields.innerHTML = "";
+    let html = '';
+    html += `
+    <form id="update-community-service-form">
+    `
+
+    if (checkID.checked) {
+        html += `
+        <p>Service ID</p>
+        <input type="text" id="update-community-service-id">
+        `
+    }
+
+    if (checkName.checked) {
+        html += `
+        <p>Name</p>
+        <input type="text" id="update-community-service-name">
+        `
+    }
+
+    if (checkAddress.checked) {
+        html += `
+        <p>Address</p>
+        <input type="text" id="update-community-service-address">
+        `
+    }
+
+    if (checkID.checked || checkName.checked || checkAddress.checked) {
+        // updateCommunityServiceFormFields.innerHTML += `
+        html += `
+        <br><br> <button type="submit" id="update-community-service">Update community service</button>
+        `
+    }
+
+    // updateCommunityServiceFormFields.innerHTML += `
+    html += `
+    </form>
+    `
+
+    updateCommunityServiceFormFields.innerHTML = html;
+
+    const form = document.getElementById("update-community-service-form");
+    if (form) {
+        form.addEventListener("submit", updateCommunityService);
+    }
+}
+
+async function updateCommunityService(event) {
+    event.preventDefault();
+
+    const oldIDValue = document.getElementById('community-service-id-to-be-updated').value;
+
+    let newIDValue = null;
+    let newNameValue = null;
+    let newAddressValue = null;
+
+    const idElement = document.getElementById('update-community-service-id');
+    const nameElement = document.getElementById('update-community-service-name');
+    const addressElement = document.getElementById('update-community-service-address');
+
+    if (idElement) newIDValue = idElement.value;
+    if (nameElement) newNameValue = nameElement.value;
+    if (addressElement) newAddressValue = addressElement.value;
+
+    const requestBody = {
+        oldID: oldIDValue, 
+        newID: newIDValue,
+        newName: newNameValue,
+        newAddress: newAddressValue
+    };
+
+    const response = await fetch('/update-community-service', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(requestBody)
+    });
+
+    const responseData = await response.json();
+    // const messageElement = document.getElementById('updateNameResultMsg');
+
+    if (responseData.success) {
+        // messageElement.textContent = "Name updated successfully!";
+        fetchAndDisplayCommunityServices();
+    } else {
+        // messageElement.textContent = "Error updating name!";
+    }
+}
+
 // Inserts new records into the user table.
 async function insertDonateTo(event) {
     event.preventDefault();
