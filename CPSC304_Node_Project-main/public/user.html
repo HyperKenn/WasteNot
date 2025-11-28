@@ -35,8 +35,8 @@
         <div class="add-remove-user-section">
             <div class="add-user-section">
                 <h1 class="add-user-title-text">Add User</h1>
-                <div class="add-user-form">
-                    <form>
+                <div>
+                    <form id="add-user-form">
                         <p>Name</p>
                         <input type="text" id="new-user-name" placeholder="Name"> <br><br>
             
@@ -46,7 +46,7 @@
                         <p>Email</p>
                         <input type="text" id="new-user-email" placeholder=""> <br><br>
             
-                        <button type="submit" class="add-ingredient-button">Add user</button>
+                        <button type="submit" class="add-user-button">Add user</button>
                     </form>
                 </div>
             </div>
@@ -55,16 +55,39 @@
                 <div class="remove-user-form">
                     <form>
                         <p>Email</p>
-                        <input type="text" id="del-ingredient-name" placeholder="Name"> <br><br>
+                        <input type="text" id="del-user-email" placeholder="Email"> <br><br>
             
-                        <button type="submit" class="remove-ingredient-button">Remove ingredient</button>
+                        <button type="submit">Remove user</button>
                     </form>
                 </div>
+            </div>
+            <div class="update-user-section">
+                <h1 class="update-user-title-text">Update User</h1>
+
+                <!-- <form class="update-user-form"> -->
+                    <p>Email</p>
+                    <input type="text" id="user-email-to-be-updated" placeholder="Email"> <br><br>
+        
+                    <select id="userVariableSelector">
+                        <option value="" class="">-- Select Variable --</option>
+                        <option value="nameVariable" class="">Name</option>
+                        <option value="addressVariable" class="">Address</option>
+                        <option value="emailVariable" class="">Email</option>
+                    </select>
+    
+                    <div id="updateUserFormFields"></div>
+                <!-- </form> -->
             </div>
         </div>
         <div class="list-user-section">
             <h1 class="list-user-title-text">User List</h1>
-            <div id="list-user-table"></div>
+            <div>
+                <button onclick="fetchTableData()">Show all users</button>
+            </div>
+            <table id="list-user-table">
+                <thead></thead>
+                <tbody></tbody>
+            </table>
         </div>
     </div>
 
@@ -110,5 +133,6 @@
     <!-- ===================================================================================== -->
     <!-- External JavaScript file that contains the functionality/logic for the operations above. -->
     <script src="scripts.js"></script>
+    <script src="user.js"></script>
 </body>
 </html>

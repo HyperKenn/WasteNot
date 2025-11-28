@@ -149,8 +149,10 @@ async function countDemotable() {
 // Get/Return all (Selection)
 async function getAllUsers() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM "User"');
+        const result = await connection.execute('SELECT * FROM USERS');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
@@ -294,7 +296,7 @@ async function getAllFavorites() {
 async function createUser(name, address, email) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO "User"(Name, Address, Email)
+            INSERT INTO USERS(Name, Address, Email)
             VALUES (:name, :address, :email)
         `;
         return await connection.execute(sql, { name, address, email }, { autoCommit: true });
@@ -551,6 +553,47 @@ async function createFavorite(userEmail, recipeID, foodName) {
     });
 }
 
+async function updateUserName(email, newName) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `UPDATE USERS SET Name=:newName WHERE Email=:email`,
+            [newName, email],
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    });
+}
+
+async function updateUserAddress(email, newAddress) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `UPDATE USERS SET Address=:newAddress WHERE Email=:email`,
+            [newAddress, email],
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    });
+}
+
+async function updateUserEmail(email, newEmail) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `UPDATE USERS SET Email=:newEmail WHERE Email=:email`,
+            [newEmail, email],
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    });
+}
 
 
 // QUERIES for grading 
@@ -569,7 +612,7 @@ async function insertDonation(data) {
 }
 
 // 2. UPDATE – update User Address (non-PK attribute)
-async function updateUserAddress(email, newAddress) {
+async function updateUserAddressQuery(email, newAddress) {
     return await withOracleDB(async (connection) => {
         const sql = `
             UPDATE "User"
@@ -765,10 +808,13 @@ module.exports = {
     createUses,
     createUsedIn,
     createFavorite,
+    updateUserName,
+    updateUserAddress,
+    updateUserEmail,
 
     // rubric 1–6
     insertDonation,
-    updateUserAddress,
+    updateUserAddressQuery,
     deleteDonation,
     selectIngredientsWithFilter,
     projectStoresBasic,
