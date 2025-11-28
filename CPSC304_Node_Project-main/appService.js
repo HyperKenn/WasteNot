@@ -153,140 +153,180 @@ async function getAllUsers() {
         return result.rows;
     }).catch(() => {
         return [];
+    }).catch(() => {
+        return [];
     });
 }
 
 async function getAllIngredients() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM Ingredient');
+        const result = await connection.execute('SELECT * FROM INGREDIENT');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
 async function getAllFoods() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM Food');
+        const result = await connection.execute('SELECT * FROM FOOD');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
 async function getAllUtensil() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM Utensil');
+        const result = await connection.execute('SELECT * FROM UTENSIL');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
 
 async function getAllRecipes() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM Recipe');
+        const result = await connection.execute('SELECT * FROM RECIPE');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
 async function getAllStores() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM Store');
+        const result = await connection.execute('SELECT * FROM STORE');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
 async function getAllCommunityServices() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM CommunityService');
+        const result = await connection.execute('SELECT * FROM COMMUNITYSERVICE');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
 async function getAllAidFacilities() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM AidFacility');
+        const result = await connection.execute('SELECT * FROM AIDFACILITY');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
 async function getAllHomelessShelter() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM HomelessShelter');
+        const result = await connection.execute('SELECT * FROM HOMELESSSHELTER');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
 async function getAllOrphanageFacility() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM OrphanageFacility');
+        const result = await connection.execute('SELECT * FROM ORPHANAGEFACILITY');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
 async function getAllNursingHome() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM NursingHome');
+        const result = await connection.execute('SELECT * FROM NURSINGHOME');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
 async function getAllDonateTo() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM DonateTo');
+        const result = await connection.execute('SELECT * FROM DONATETO');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
 async function getAllNutritionTypes() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM NutritionTypes');
+        const result = await connection.execute('SELECT * FROM NUTRITIONTYPES');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
 async function getAllIngredientNutrition() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM IngredientNutrition');
+        const result = await connection.execute('SELECT * FROM INGREDIENTNUTRITION');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
 async function getAllDistributeTo() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM DistributeTo');
+        const result = await connection.execute('SELECT * FROM DISTRIBUTETO');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
 async function getAllSoldAt() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM SoldAt');
+        const result = await connection.execute('SELECT * FROM SOLDAT');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
 async function getAllSells() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM Sells');
+        const result = await connection.execute('SELECT * FROM SELLS');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
 async function getAllUses() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM Uses');
+        const result = await connection.execute('SELECT * FROM USES');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
 async function getAllUsedIn() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM UsedIn');
+        const result = await connection.execute('SELECT * FROM USEDIN');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
 async function getAllFavorites() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM Favorites');
+        const result = await connection.execute('SELECT * FROM FAVORITES');
         return result.rows;
+    }).catch(() => {
+        return [];
     });
 }
 
@@ -300,33 +340,39 @@ async function createUser(name, address, email) {
             VALUES (:name, :address, :email)
         `;
         return await connection.execute(sql, { name, address, email }, { autoCommit: true });
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createIngredient(name, shelfLife) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO Ingredient(Name, ShelfLife)
+            INSERT INTO INGREDIENT(Name, ShelfLife)
             VALUES (:name, :shelfLife)
         `;
         return await connection.execute(sql, { name, shelfLife }, { autoCommit: true });
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createFood(name, origin, description) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO Food(Name, Origin, Description)
+            INSERT INTO FOOD(Name, Origin, Description)
             VALUES (:name, :origin, :description)
         `;
         return await connection.execute(sql, { name, origin, description }, { autoCommit: true });
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createRecipe(recipeID, foodName, instructions, difficulty) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO Recipe(RecipeID, FoodName, Instructions, Difficulty)
+            INSERT INTO RECIPE(RecipeID, FoodName, Instructions, Difficulty)
             VALUES (:recipeID, :foodName, :instructions, :difficulty)
         `;
         return await connection.execute(
@@ -334,13 +380,15 @@ async function createRecipe(recipeID, foodName, instructions, difficulty) {
             { recipeID, foodName, instructions, difficulty },
             { autoCommit: true }
         );
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createUtensil(name, material, sustainable) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO Utensil(Name, Material, IsSustainable) 
+            INSERT INTO UTENSIL(Name, Material, IsSustainable) 
             VALUES (:name, :material, :sustainable)
         `;
         return await connection.execute(
@@ -348,13 +396,15 @@ async function createUtensil(name, material, sustainable) {
             { name, material, sustainable},
             { autoCommit: true }
         );
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createStore(storeName, address, contact) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO Store(Name, Address, Contact)
+            INSERT INTO STORE(Name, Address, Contact)
             VALUES (:storeName, :address, :contact)
         `;
         return await connection.execute(
@@ -362,23 +412,27 @@ async function createStore(storeName, address, contact) {
             { storeName, address, contact},
             { autoCommit: true }
         );
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createCommunityService(serviceID, name, address) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO CommunityService(ServiceID, Name, Address)
+            INSERT INTO COMMUNITYSERVICE(ServiceID, Name, Address)
             VALUES (:serviceID, :name, :address)
         `;
         return await connection.execute(sql, { serviceID, name, address }, { autoCommit: true });
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createAidFacility(facilityID, name, capacity, contact, address, city) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO AidFacility(FacilityID, Name, Capacity, Contact, Address, City)
+            INSERT INTO AIDFACILITY(FacilityID, Name, Capacity, Contact, Address, City)
             VALUES (:facilityID, :name, :capacity, :contact, :address, :city)
         `;
         return await connection.execute(
@@ -386,13 +440,15 @@ async function createAidFacility(facilityID, name, capacity, contact, address, c
             { facilityID, name, capacity, contact, address, city },
             { autoCommit: true }
         );
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createDonateTo(userEmail, ingredientName, serviceID, date, quantity, unit) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO DonateTo(UserEmail, IngredientName, ServiceID, Date, Quantity, Unit)
+            INSERT INTO DONATETO(UserEmail, IngredientName, ServiceID, Date, Quantity, Unit)
             VALUES (:userEmail, :ingredientName, :serviceID, :date, :quantity, :unit)
         `;
         return await connection.execute(
@@ -400,13 +456,15 @@ async function createDonateTo(userEmail, ingredientName, serviceID, date, quanti
             { userEmail, ingredientName, serviceID, date, quantity, unit },
             { autoCommit: true }
         );
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createHomelessShelter(facilityID, isRehabilitationProvided) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO HomelessShelter(FacilityID, IsRehabilitationProvided)
+            INSERT INTO HOMELESSSHELTER(FacilityID, IsRehabilitationProvided)
             VALUES (:facilityID, :isRehabilitationProvided)
         `;
         return await connection.execute(
@@ -414,13 +472,15 @@ async function createHomelessShelter(facilityID, isRehabilitationProvided) {
             { facilityID, isRehabilitationProvided },
             { autoCommit: true }
         );
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createOrphanageFacility(facilityID, minimumAge, maximumAge, isEducationProvided, numberOfStaff) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO OrphanageFacility(FacilityID, MinimumAge, MaximumAge, IsEducationProvided, NumberOfStaff)
+            INSERT INTO ORPHANAGEFACILITY(FacilityID, MinimumAge, MaximumAge, IsEducationProvided, NumberOfStaff)
             VALUES (:facilityID, :minimumAge, :maximumAge, :isEducationProvided, :numberOfStaff)
         `;
         return await connection.execute(
@@ -428,13 +488,15 @@ async function createOrphanageFacility(facilityID, minimumAge, maximumAge, isEdu
             { facilityID, minimumAge, maximumAge, isEducationProvided, numberOfStaff },
             { autoCommit: true }
         );
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createNursingHome(facilityID, numberOfDoctors, numberOfNurses, minimumAge) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO NursingHome(FacilityID, NumberOfDoctors, NumberOfNurses, MinimumAge)
+            INSERT INTO NURSINGHOME(FacilityID, NumberOfDoctors, NumberOfNurses, MinimumAge)
             VALUES (:facilityID, :numberOfDoctors, :numberOfNurses, :minimumAge)
         `;
         return await connection.execute(
@@ -442,13 +504,15 @@ async function createNursingHome(facilityID, numberOfDoctors, numberOfNurses, mi
             { facilityID, numberOfDoctors, numberOfNurses, minimumAge },
             { autoCommit: true }
         );
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createNutritionType(ingredientName, fat, protein, carbs, sodium, potassium) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO NutritionTypes(IngredientName, FatInMg, ProteinInMg, CarbohydrateInMg, SodiumInMg, PotassiumInMg)
+            INSERT INTO NUTRITIONTYPES(IngredientName, FatInMg, ProteinInMg, CarbohydrateInMg, SodiumInMg, PotassiumInMg)
             VALUES (:ingredientName, :fat, :protein, :carbs, :sodium, :potassium)
         `;
         return await connection.execute(
@@ -456,13 +520,15 @@ async function createNutritionType(ingredientName, fat, protein, carbs, sodium, 
             { ingredientName, fat, protein, carbs, sodium, potassium },
             { autoCommit: true }
         );
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createIngredientNutrition(ingredientName, quantity, unit) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO IngredientNutrition(IngredientName, Quantity, Unit)
+            INSERT INTO INGREDIENTNUTRITION(IngredientName, Quantity, Unit)
             VALUES (:ingredientName, :quantity, :unit)
         `;
         return await connection.execute(
@@ -470,23 +536,27 @@ async function createIngredientNutrition(ingredientName, quantity, unit) {
             { ingredientName, quantity, unit },
             { autoCommit: true }
         );
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createDistributeTo(serviceID, facilityID) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO DistributeTo(ServiceID, FacilityID)
+            INSERT INTO DISTRIBUTETO(ServiceID, FacilityID)
             VALUES (:serviceID, :facilityID)
         `;
         return await connection.execute(sql, { serviceID, facilityID }, { autoCommit: true });
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createSoldAt(ingredientName, storeName, storeAddress, price, availability) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO SoldAt(IngredientName, StoreName, StoreAddress, Price, Availability)
+            INSERT INTO SOLDAT(IngredientName, StoreName, StoreAddress, Price, Availability)
             VALUES (:ingredientName, :storeName, :storeAddress, :price, :availability)
         `;
         return await connection.execute(
@@ -494,13 +564,15 @@ async function createSoldAt(ingredientName, storeName, storeAddress, price, avai
             { ingredientName, storeName, storeAddress, price, availability },
             { autoCommit: true }
         );
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createSells(storeName, storeAddress, utensilName, utensilMaterial) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO Sells(StoreName, StoreAddress, UtensilName, UtensilMaterial)
+            INSERT INTO SELLS(StoreName, StoreAddress, UtensilName, UtensilMaterial)
             VALUES (:storeName, :storeAddress, :utensilName, :utensilMaterial)
         `;
         return await connection.execute(
@@ -508,13 +580,15 @@ async function createSells(storeName, storeAddress, utensilName, utensilMaterial
             { storeName, storeAddress, utensilName, utensilMaterial },
             { autoCommit: true }
         );
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createUses(foodName, utensilName, utensilMaterial) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO Uses(FoodName, UtensilName, UtensilMaterial)
+            INSERT INTO USES(FoodName, UtensilName, UtensilMaterial)
             VALUES (:foodName, :utensilName, :utensilMaterial)
         `;
         return await connection.execute(
@@ -522,13 +596,15 @@ async function createUses(foodName, utensilName, utensilMaterial) {
             { foodName, utensilName, utensilMaterial },
             { autoCommit: true }
         );
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createUsedIn(ingredientName, recipeID, foodName, unit, quantity) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO UsedIn(IngredientName, RecipeID, FoodName, Unit, Quantity)
+            INSERT INTO USEDIN(IngredientName, RecipeID, FoodName, Unit, Quantity)
             VALUES (:ingredientName, :recipeID, :foodName, :unit, :quantity)
         `;
         return await connection.execute(
@@ -536,13 +612,15 @@ async function createUsedIn(ingredientName, recipeID, foodName, unit, quantity) 
             { ingredientName, recipeID, foodName, unit, quantity },
             { autoCommit: true }
         );
+    }).catch(() => {
+        return false;
     });
 }
 
 async function createFavorite(userEmail, recipeID, foodName) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            INSERT INTO Favorites(UserEmail, RecipeID, FoodName)
+            INSERT INTO FAVORITES(UserEmail, RecipeID, FoodName)
             VALUES (:userEmail, :recipeID, :foodName)
         `;
         return await connection.execute(
@@ -550,6 +628,8 @@ async function createFavorite(userEmail, recipeID, foodName) {
             { userEmail, recipeID, foodName },
             { autoCommit: true }
         );
+    }).catch(() => {
+        return false;
     });
 }
 
