@@ -144,6 +144,26 @@ router.post("/update-community-service", async (req, res) => {
     }
 });
 
+router.post("/delete-user", async (req, res) => {
+    const { email } = req.body;
+    const updateResult = await appService.deleteUser(email);
+    if (updateResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+router.post("/delete-store", async (req, res) => {
+    const { name, address } = req.body;
+    const updateResult = await appService.deleteStore(name, address);
+    if (updateResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
 router.get("/get-store-projection", async (req, res) => {
     const rawVariables = req.query.vars || "";
     const variableArray = rawVariables.split(",").filter(v => v.trim() !== "");

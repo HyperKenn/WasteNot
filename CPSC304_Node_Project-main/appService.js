@@ -704,6 +704,34 @@ async function getStoreProjection(variables) {
     });
 }
 
+async function deleteUser(email) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `DELETE FROM USERS WHERE Email=:email`,
+            [email],
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    });
+}
+
+async function deleteStore(name, address) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `DELETE FROM STORE WHERE Name=:name AND Address=:address`,
+            [name, address],
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    });
+}
+
 
 // QUERIES for grading 
 
@@ -735,17 +763,15 @@ async function updateCommunityAddressQuery(id, newName) {
 
 // TODO
 // 3. DELETE – delete one donation (composite PK)
-async function deleteDonation(userEmail, ingredientName, serviceID) {
+async function deleteStoreQuery(storeName, storeAddress) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            DELETE FROM DonateTo
-            WHERE UserEmail = :userEmail
-              AND IngredientName = :ingredientName
-              AND ServiceID = :serviceID
+            DELETE FROM STORE
+            WHERE Name = :storeName AND Address = :storeAddress
         `;
         return await connection.execute(
             sql,
-            { userEmail, ingredientName, serviceID },
+            { userEmail },
             { autoCommit: true }
         );
     });
@@ -923,12 +949,14 @@ module.exports = {
     updateUserAddress,
     updateUserEmail,
     updateCommunityService,
+    deleteUser,
     getStoreProjection,
+    deleteStore,
 
     // rubric 1–6
     insertDonation,
     updateCommunityAddressQuery,
-    deleteDonation,
+    deleteStoreQuery,
     selectIngredientsWithFilter,
     projectStoresBasic,
     joinDonationsWithService,

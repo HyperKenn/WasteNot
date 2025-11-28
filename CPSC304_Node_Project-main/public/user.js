@@ -82,7 +82,34 @@ async function insertUser(event) {
         // messageElement.textContent = "Data inserted successfully!";
         fetchTableData();
     } else {
-        messageElement.textContent = "Error inserting data!";
+        // messageElement.textContent = "Error inserting data!";
+    }
+}
+
+// Inserts new records into the user table.
+async function deleteUser(event) {
+    event.preventDefault();
+
+    const emailValue = document.getElementById('del-user-email').value;
+
+    const response = await fetch('/delete-user', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            email: emailValue
+        })
+    });
+
+    const responseData = await response.json();
+    // const messageElement = document.getElementById('insertResultMsg');
+
+    if (responseData.success) {
+        // messageElement.textContent = "Data inserted successfully!";
+        fetchTableData();
+    } else {
+        // messageElement.textContent = "Error inserting data!";
     }
 }
 
@@ -224,6 +251,7 @@ function updateUserForm(type) {
 window.onload = () => {
     checkDbConnection();
     document.getElementById("add-user-form").addEventListener("submit", insertUser);
+    document.getElementById("remove-user-form").addEventListener("submit", deleteUser);
 };
 
 // General function to refresh the displayed table data. 

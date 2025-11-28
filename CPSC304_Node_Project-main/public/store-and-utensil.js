@@ -43,6 +43,36 @@ async function fetchAndDisplayStoreProjection() {
     });
 }
 
+// Inserts new records into the user table.
+async function deleteStore(event) {
+    event.preventDefault();
+
+    const nameValue = document.getElementById('del-store-name').value;
+    const addressValue = document.getElementById('del-store-address').value;
+
+    const response = await fetch('/delete-store', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            name: nameValue,
+            address: addressValue
+        })
+    });
+
+    const responseData = await response.json();
+    // const messageElement = document.getElementById('insertResultMsg');
+
+    if (responseData.success) {
+        // messageElement.textContent = "Data inserted successfully!";
+        fetchAndDisplayStoreProjection();
+    } else {
+        // messageElement.textContent = "Error inserting data!";
+    }
+}
+
 window.onload = () => {
     checkDbConnection();
+    document.getElementById("remove-store-form").addEventListener("submit", deleteStore);
 };
