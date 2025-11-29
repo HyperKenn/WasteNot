@@ -1,6 +1,7 @@
 // Fetches data from the user table and displays it.
 async function fetchAndDisplayStoreProjection() {
     const tableElement = document.getElementById('list-store-table');
+    const tableHead = tableElement.querySelector('thead');
     const tableBody = tableElement.querySelector('tbody');
     const variableArray = [];
 
@@ -28,6 +29,16 @@ async function fetchAndDisplayStoreProjection() {
 
     const responseData = await response.json();
     const demotableContent = responseData.data;
+
+    tableHead.innerHTML = "";
+
+    const headerRow = tableHead.insertRow();
+
+    variableArray.forEach(col => {
+        const th = document.createElement("th");
+        th.textContent = col;
+        headerRow.appendChild(th);
+    });
 
     // Always clear old, already fetched data before new fetching process.
     if (tableBody) {

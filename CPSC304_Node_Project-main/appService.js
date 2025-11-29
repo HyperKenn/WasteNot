@@ -870,7 +870,7 @@ async function deleteStoreQuery(storeName, storeAddress) {
         `;
         return await connection.execute(
             sql,
-            { userEmail },
+            { storeName, storeAddress },
             { autoCommit: true }
         );
     });
@@ -885,7 +885,7 @@ async function selectIngredientsWithNutrition(fatInMg, sodiumInMg) {
             WHERE FatInMg > :fatinMg
               AND SodiumInMg = :sodiumInMg
         `;
-        const result = await connection.execute(sql, { minQuantity, unit });
+        const result = await connection.execute(sql, { fatInMg, sodiumInMg });
         return result.rows;
     });
 }
