@@ -63,6 +63,27 @@ async function insertUser(event) {
     const addressValue = document.getElementById('new-user-address').value;
     const emailValue = document.getElementById('new-user-email').value;
 
+    const validations = {
+        Name: {
+            isValid: isNotEmpty(nameValue),
+            message: "Name cannot be empty"
+        },
+        Address: {
+            isValid: isNotEmpty(addressValue),
+            message: "Address cannot be empty"
+        },
+        Email: {
+            isValid: isValidEmail(emailValue),
+            message: "Invalid email format"
+        }
+    };
+
+
+    if (!validateForm(validations)) {
+        return;   
+    }
+    
+    // SEND TO BACKEND
     const response = await fetch('/create-user', {
         method: 'POST',
         headers: {
@@ -76,42 +97,24 @@ async function insertUser(event) {
     });
 
     const responseData = await response.json();
-    // const messageElement = document.getElementById('insertResultMsg');
+    console.log("Server response:", responseData);
 
-    if (responseData.success) {
-        // messageElement.textContent = "Data inserted successfully!";
-        fetchTableData();
-    } else {
-        // messageElement.textContent = "Error inserting data!";
+    // BACKEND ERROR
+    if (!responseData.success) {
+        let message = "Error inserting user.";
+
+        if (responseData.error?.errorNum === 1) {
+            message = "This email already exists. Please use another.";
+        }
+
+        showNotification(message, "error", 5000);
+        return;
     }
+
+    showNotification("User added successfully!", "success", 3000);
+    fetchTableData();
 }
 
-// Inserts new records into the user table.
-async function deleteUser(event) {
-    event.preventDefault();
-
-    const emailValue = document.getElementById('del-user-email').value;
-
-    const response = await fetch('/delete-user', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            email: emailValue
-        })
-    });
-
-    const responseData = await response.json();
-    // const messageElement = document.getElementById('insertResultMsg');
-
-    if (responseData.success) {
-        // messageElement.textContent = "Data inserted successfully!";
-        fetchTableData();
-    } else {
-        // messageElement.textContent = "Error inserting data!";
-    }
-}
 
 // Updates names in the demotable.
 async function updateUserName(event) {

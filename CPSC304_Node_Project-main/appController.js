@@ -40,6 +40,18 @@ router.get('/get-all-nutrition-types', async (req, res) => {
     res.json({data: tableContent});
 });
 
+router.post("/login-user", async (req, res) => {
+    const { email } = req.body;
+
+    const result = await appService.checkUserExists(email);
+
+    if (result.exists) {
+        return res.json({ success: true });
+    } else {
+        return res.json({ success: false });
+    }
+});
+
 router.post('/get-selection-nutrition-types', async (req, res) => {
     const { conditions } = req.body;
     const tableContent = await appService.getSelectionNutritionTypes(conditions);
@@ -49,21 +61,41 @@ router.post('/get-selection-nutrition-types', async (req, res) => {
 router.post("/create-user", async (req, res) => {
     const { name, address, email } = req.body;
     const insertResult = await appService.createUser(name, address, email);
-    if (insertResult) {
-        res.json({ success: true });
-    } else {
-        res.status(500).json({ success: false });
+
+    if (insertResult.success !== false) {
+        // Insert succeeded
+        return res.json({ success: true });
     }
+
+    // Insert failed
+    return res.status(500).json({
+        success: false,
+        error: insertResult.error
+    });
 });
 
 router.post("/create-donate-to", async (req, res) => {
     const { userEmail, ingredientName, serviceID, donationDate, quantity, unit } = req.body;
-    const insertResult = await appService.createDonateTo(userEmail, ingredientName, serviceID, donationDate, quantity, unit);
-    if (insertResult) {
-        res.json({ success: true });
-    } else {
-        res.status(500).json({ success: false });
+
+    const insertResult = await appService.createDonateTo(
+        userEmail,
+        ingredientName,
+        serviceID,
+        donationDate,
+        quantity,
+        unit
+    );
+
+    // SUCCESS
+    if (insertResult.success) {
+        return res.json({ success: true });
     }
+
+    // FAILURE
+    return res.status(500).json({
+        success: false,
+        error: insertResult.error
+    });
 });
 
 router.post("/update-user-name", async (req, res) => {
@@ -283,6 +315,37 @@ router.post("/delete-community-service", async (req, res) => {
         res.status(500).json({ success: false });
     }
 });
+
+router.get('/get-all-ingredients', async (req, res) => {
+    try {
+        const tableContent = await appService.getAllIngredients();
+        res.json({ data: tableContent });
+    } catch (err) {
+        console.error("Error in /get-all-ingredients:", err);
+        res.status(500).json({ data: [], error: err.message });
+    }
+});
+
+router.get('/get-all-foods', async (req, res) => {
+    try {
+        const tableContent = await appService.getAllFoods();
+        res.json({ data: tableContent });
+    } catch (err) {
+        console.error("Error in /get-all-foods:", err);
+        res.status(500).json({ data: [], error: err.message });
+    }
+});
+
+router.get('/get-all-recipes', async (req, res) => {
+    try {
+        const tableContent = await appService.getAllRecipes();
+        res.json({ data: tableContent });
+    } catch (err) {
+        console.error("Error in /get-all-recipes:", err);
+        res.status(500).json({ data: [], error: err.message });
+    }
+});
+
 
 // CPSC304 REQUIRED Grading Queries
 

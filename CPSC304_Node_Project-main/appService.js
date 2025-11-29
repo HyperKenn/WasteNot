@@ -340,8 +340,8 @@ async function createUser(name, address, email) {
             VALUES (:name, :address, :email)
         `;
         return await connection.execute(sql, { name, address, email }, { autoCommit: true });
-    }).catch(() => {
-        return false;
+    }).catch((err) => {
+        return { error: err, success: false };
     });
 }
 
@@ -352,8 +352,8 @@ async function createIngredient(name, shelfLife) {
             VALUES (:name, :shelfLife)
         `;
         return await connection.execute(sql, { name, shelfLife }, { autoCommit: true });
-    }).catch(() => {
-        return false;
+    }).catch((err) => {
+        return { error: err, success: false };
     });
 }
 
@@ -365,7 +365,7 @@ async function createFood(name, origin, description) {
         `;
         return await connection.execute(sql, { name, origin, description }, { autoCommit: true });
     }).catch(() => {
-        return false;
+        return { error: err, success: false };
     });
 }
 
@@ -381,7 +381,7 @@ async function createRecipe(recipeID, foodName, instructions, difficulty) {
             { autoCommit: true }
         );
     }).catch(() => {
-        return false;
+        return { error: err, success: false };
     });
 }
 
@@ -936,17 +936,24 @@ async function deleteDonation(userEmail, ingredientName, serviceID) {
     });
 }
 
-// Add to module.exports at the bottom of appService.js:
-module.exports = {
-    // ... existing exports ...
-    deleteNutritionType,
-    deleteUtensil,
-    deleteIngredient,
-    deleteFood,
-    deleteRecipe,
-    deleteCommunityService,
-    deleteDonation
-};
+async function checkUserExists(email) {
+    try {
+        return await withOracleDB(async (connection) => {
+            const sql = `
+                SELECT COUNT(*) AS count
+                FROM Users
+                WHERE Email = :email
+            `;
+            const result = await connection.execute(sql, { email });
+            const exists = result.rows[0][0] > 0;
+            return { success: true, exists };
+        });
+    } catch (err) {
+        return { success: false, exists: false, error: err };
+    }
+}
+
+
 
 // QUERIES for grading 
 
@@ -1059,7 +1066,7 @@ async function query8(threshold) {
                    SUM(Quantity) AS TotalDonated
             FROM DonateTo
             GROUP BY IngredientName
-            HAVING SUM(Quantity) > :threshold
+            HAVING SUM(Quantity) >= :threshold
             ORDER BY TotalDonated DESC
         `;
         const result = await connection.execute(sql, { threshold });
@@ -1167,7 +1174,14 @@ module.exports = {
     deleteStore,
     getSelectionNutritionTypes,
     getJoinDonationService,
-
+    deleteNutritionType,
+    deleteUtensil,
+    deleteIngredient,
+    deleteFood,
+    deleteRecipe,
+    deleteCommunityService,
+    deleteDonation,
+    checkUserExists,
     // rubric 1–6
     insertDonation,
     updateCommunityAddressQuery,
