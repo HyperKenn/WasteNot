@@ -676,15 +676,36 @@ async function updateUserEmail(email, newEmail) {
 }
 
 async function updateCommunityService(oldID, newID, newName, newAddress) {
-    let query = `UPDATE COMMUNITYSERVICE SET `;
-    if (newID) query += `ServiceID = ${newID} `;
-    if (newName) query += `Name = '${newName}' `;
-    if (newAddress) query += `Address = '${newAddress}' `;
-    query += `WHERE ServiceID=${oldID}`;
     return await withOracleDB(async (connection) => {
+        let updates = [];
+        let binds = { oldID };
+
+        if (newID) {
+            updates.push("ServiceID = :newID");
+            binds.newID = newID;
+        }
+        if (newName) {
+            updates.push("Name = :newName");
+            binds.newName = newName;
+        }
+        if (newAddress) {
+            updates.push("Address = :newAddress");
+            binds.newAddress = newAddress;
+        }
+
+        if (updates.length === 0) {
+            return false;
+        }
+
+        const sql = `
+            UPDATE CommunityService
+            SET ${updates.join(", ")}
+            WHERE ServiceID = :oldID
+        `;
+
         const result = await connection.execute(
-            query,
-            [],
+            sql,
+            binds,
             { autoCommit: true }
         );
 
@@ -732,12 +753,35 @@ async function deleteStore(name, address) {
     });
 }
 
-async function getSelectionNutritionTypes(query) {
+async function getSelectionNutritionTypes(conditions) {
     return await withOracleDB(async (connection) => {
-        const url = `SELECT IngredientName, FatInMg, ProteinInMg, SodiumInMg, CarbohydrateInMg, PotassiumInMg FROM NUTRITIONTYPES WHERE ${query}`;
+        let whereClauses = [];
+        let binds = {};
+        let bindIndex = 0;
+
+        for (let cond of conditions) {
+            const attribute = cond.attribute;
+            const comparator = cond.comparator;
+            const value = cond.value;
+            const logic = cond.logic;
+
+            const bindName = "v" + bindIndex++;
+            whereClauses.push(`${attribute} ${comparator} :${bindName} ${logic}`);
+            binds[bindName] = value;
+        }
+
+        if (whereClauses.length === 0) return [];
+
+        const url = `
+            SELECT IngredientName, FatInMg, ProteinInMg,
+                   SodiumInMg, CarbohydrateInMg, PotassiumInMg
+            FROM NutritionTypes
+            WHERE ${whereClauses.join(" ")}
+        `;
+
         const result = await connection.execute(
             url,
-            [],
+            binds,
             { autoCommit: true }
         )
 
@@ -747,22 +791,39 @@ async function getSelectionNutritionTypes(query) {
     })
 }
 
-async function getJoinDonationService(query) {
+async function getJoinDonationService(conditions) {
     return await withOracleDB(async (connection) => {
-        let url = '';
-        if (query) {
-            url = `
-            SELECT d.UserEmail, d.IngredientName, d.Quantity, d.Unit, s.ServiceID, s.Name AS ServiceName, s.Address AS ServiceAddress FROM DonateTo d JOIN CommunityService s ON d.ServiceID = s.ServiceID WHERE ${query}
-            `;
-        } else {
-            url = `
-            SELECT d.UserEmail, d.IngredientName, d.Quantity, d.Unit, s.ServiceID, s.Name AS ServiceName, s.Address AS ServiceAddress FROM DonateTo d JOIN CommunityService s ON d.ServiceID = s.ServiceID
-            `;
+        let whereClauses = [];
+        let binds = {};
+        let bindIndex = 0;
+
+        for (let cond of conditions) {
+            const attribute = cond.attribute;
+            const comparator = cond.comparator;
+            const value = cond.value;
+            const logic = cond.logic;
+
+            const bindName = "v" + bindIndex++;
+            whereClauses.push(`${attribute} ${comparator} :${bindName} ${logic}`);
+            binds[bindName] = value;
         }
-        console.log(url);
+
+        let whereSQL = ""
+
+        if (whereClauses.length > 0) {
+            whereSQL = "WHERE " + whereClauses.join(" ");
+        }
+
+        const url = `
+            SELECT d.UserEmail, d.IngredientName, d.Quantity, d.Unit,
+                   s.ServiceID, s.Name AS ServiceName, s.Address AS ServiceAddress
+            FROM DonateTo d
+            JOIN CommunityService s ON d.ServiceID = s.ServiceID
+            ${whereSQL}
+        `
         const result = await connection.execute(
             url,
-            [],
+            binds,
             { autocommit: true }
         )
 

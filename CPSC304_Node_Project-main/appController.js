@@ -41,8 +41,8 @@ router.get('/get-all-nutrition-types', async (req, res) => {
 });
 
 router.post('/get-selection-nutrition-types', async (req, res) => {
-    const { query } = req.body;
-    const tableContent = await appService.getSelectionNutritionTypes(query);
+    const { conditions } = req.body;
+    const tableContent = await appService.getSelectionNutritionTypes(conditions);
     res.json({data: tableContent});
 });
 
@@ -134,8 +134,9 @@ router.get("/get-store-projection", async (req, res) => {
 })
 
 router.post("/get-join-donation-and-community-service", async (req, res) => {
-    const { query } = req.body;
-    const tableContent = await appService.getJoinDonationService(query);
+    // const { query } = req.body;
+    const conditions = Array.isArray(req.body.conditions) ? req.body.conditions : [];
+    const tableContent = await appService.getJoinDonationService(conditions);
     res.json({data: tableContent});
 })
 

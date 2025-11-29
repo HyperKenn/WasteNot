@@ -214,11 +214,13 @@ async function fetchAndDisplayJoinDonationsAndCommunityServices() {
             formattedValue = `'${value}'`;
         }
 
-        conditions.push(`${attribute} ${comparator} ${formattedValue} ${logic}`);
+        conditions.push({
+            attribute: attribute,
+            comparator: comparator,
+            value: value,
+            logic: logic
+        });
     })
-
-    let query = "";
-    if (conditions.length > 0) query = conditions.join(" ");
 
     const tableElement = document.getElementById('list-join-donation-service-table');
     const tableBody = tableElement.querySelector('tbody');
@@ -228,7 +230,7 @@ async function fetchAndDisplayJoinDonationsAndCommunityServices() {
         headers: {
             'Content-Type': 'application/json'
         },
-        body: JSON.stringify({query})
+        body: JSON.stringify({conditions})
     });
 
     const responseData = await response.json();

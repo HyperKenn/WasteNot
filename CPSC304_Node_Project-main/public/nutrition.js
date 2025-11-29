@@ -102,10 +102,16 @@ async function fetchAndDisplayNutritionsSelection() {
 
         if (index === conditionsDivs.length - 1) logic = "";
 
-        conditions.push(`${attribute} ${comparator} ${value} ${logic}`);
+        // conditions.push(`${attribute} ${comparator} ${value} ${logic}`);
+        conditions.push({
+            attribute: attribute,
+            comparator: comparator,
+            value: value,
+            logic: logic
+        });
     })
 
-    const query = conditions.join(" ");
+    // const query = conditions.join(" ");
 
     const tableElement = document.getElementById('list-nutrition-selection-table');
     const tableBody = tableElement.querySelector('tbody');
@@ -115,7 +121,7 @@ async function fetchAndDisplayNutritionsSelection() {
         headers: {
             'Content-Type': 'application/json'
         },
-        body: JSON.stringify({query})
+        body: JSON.stringify({conditions})
     });
 
     const responseData = await response.json();
