@@ -27,6 +27,11 @@ header {
     margin-bottom: 40px;
 }
 
+.list-nutrition-table {
+    margin-left: auto;
+    margin-right: auto;
+}
+
 .list-nutrition-selection-section {
     text-align: center;
     margin-bottom: 40px;

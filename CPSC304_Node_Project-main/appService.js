@@ -880,12 +880,12 @@ async function query7() {
 async function query8(threshold) {
     return await withOracleDB(async (connection) => {
         const sql = `
-            SELECT ServiceID,
-                   COUNT(*) AS DonationCount
+            SELECT IngredientName,
+                   SUM(Quantity) AS TotalDonated
             FROM DonateTo
-            GROUP BY ServiceID
-            HAVING COUNT(*) > :threshold
-            ORDER BY DonationCount DESC
+            GROUP BY IngredientName
+            HAVING SUM(Quantity) > :threshold
+            ORDER BY TotalDonated DESC
         `;
         const result = await connection.execute(sql, { threshold });
         return result.rows;

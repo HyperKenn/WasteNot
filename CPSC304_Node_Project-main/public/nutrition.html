@@ -16,19 +16,22 @@
     <header>
         <div><a href="user.html">
                 User
-            </a></div>
+        </a></div>
         <div><a href="ingredient-and-recipe.html">
                 Ingredient and Recipe
-            </a></div>
+        </a></div>
         <div><a href="nutrition.html">
                 Nutrition
-            </a></div>
+        </a></div>
         <div><a href="donation.html">
                 Donation
-            </a></div>
+        </a></div>
         <div><a href="store-and-utensil.html">
                 Store and Utensil
-            </a></div>
+        </a></div>
+        <div><a href="complex-queries.html">
+                Complex Queries
+        </a></div>
     </header>
 
     <hr>
@@ -96,7 +99,16 @@
                 <button onclick="fetchTableData()">Show all nutritions</button>
             </div>
             <table id="list-nutrition-table">
-                <thead></thead>
+                <thead>
+                    <tr>
+                        <th>Ingredient Name</th>
+                        <th>Fat (in mg)</th>
+                        <th>Protein (in mg)</th>
+                        <th>Carbohydrate (in mg)</th>
+                        <th>Sodium (in mg)</th>
+                        <th>Potassium (in mg)</th>
+                    </tr>
+                </thead>
                 <tbody></tbody>
             </table>
         </div>
@@ -108,7 +120,16 @@
                 <button onclick="fetchTableData()">Show selected nutritions</button>
             </div>
             <table id="list-nutrition-selection-table">
-                <thead></thead>
+                <thead>
+                    <tr>
+                        <th>Ingredient Name</th>
+                        <th>Fat (in mg)</th>
+                        <th>Protein (in mg)</th>
+                        <th>Carbohydrate (in mg)</th>
+                        <th>Sodium (in mg)</th>
+                        <th>Potassium (in mg)</th>
+                    </tr>
+                </thead>
                 <tbody></tbody>
             </table>
         </div>

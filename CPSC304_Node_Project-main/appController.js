@@ -185,22 +185,26 @@ router.get("/join-donations-services", async (req, res) => {
 
 // 7️. AGGREGATION GROUP BY
 router.get("/query7", async (req, res) => {
-    res.json(await appService.query7());
+    const tableContent = await appService.query7();
+    res.json({data: tableContent});
 });
 
 // 8️. HAVING
 router.get("/query8", async (req, res) => {
-    res.json(await appService.query8(req.query.threshold || 1));
+    const tableContent = await appService.query8(req.query.threshold || 1);
+    res.json({data: tableContent});
 });
 
 // 9️. NESTED AGGREGATION
 router.get("/query9", async (req, res) => {
-    res.json(await appService.query9());
+    const tableContent = await appService.query9();
+    res.json({data: tableContent});
 });
 
 // 10. DIVISION
 router.get("/query10", async (req, res) => {
-    res.json(await appService.query10());
+    const tableContent = await appService.query10();
+    res.json({data: tableContent});
 });
 
 module.exports = router;

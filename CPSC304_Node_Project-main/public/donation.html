@@ -27,6 +27,9 @@
         <div><a href="store-and-utensil.html">
             Store and Utensil
         </a></div>
+        <div><a href="complex-queries.html">
+            Complex Queries
+        </a></div>
     </header>
 
     <hr>
@@ -180,7 +183,14 @@
                 <button onclick="fetchAndDisplayDonations()">Show Donations</button>
             </div>
             <table id="list-donate-to-table">
-                <thead></thead>
+                <thead>
+                    <th>User Email</th>
+                    <th>Ingredient Name</th>
+                    <th>Community Service ID</th>
+                    <th>Donation Date</th>
+                    <th>Ingredient Quantity</th>
+                    <th>Ingredient Unit</th>
+                </thead>
                 <tbody></tbody>
             </table>
         </div>
@@ -196,7 +206,17 @@
             <button onclick="fetchAndDisplayJoinDonationsAndCommunityServices()">Show Donations with Community Services</button>
         </div>
         <table id="list-join-donation-service-table">
-            <thead></thead>
+            <thead>
+                <tr>
+                    <th>User Email</th>
+                    <th>Ingredient Name</th>
+                    <th>Ingredient Quantity</th>
+                    <th>Ingredient Unit</th>
+                    <th>Community Service ID</th>
+                    <th>Community Service Name</th>
+                    <th>Community Service Address</th>
+                </tr>
+            </thead>
             <tbody></tbody>
         </table>
     </div>
