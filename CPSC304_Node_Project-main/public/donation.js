@@ -289,13 +289,11 @@ function updateComServFormFields() {
     }
 
     if (checkID.checked || checkName.checked || checkAddress.checked) {
-        // updateCommunityServiceFormFields.innerHTML += `
         html += `
         <br><br> <button type="submit" id="update-community-service">Update community service</button>
         `
     }
 
-    // updateCommunityServiceFormFields.innerHTML += `
     html += `
     </form>
     `
@@ -313,6 +311,12 @@ async function updateCommunityService(event) {
 
     const oldIDValue = document.getElementById('community-service-id-to-be-updated').value;
 
+    // Validate old ID
+    if (!isNotEmpty(oldIDValue)) {
+        showNotification('Please enter the Service ID to be updated', 'error');
+        return;
+    }
+
     let newIDValue = null;
     let newNameValue = null;
     let newAddressValue = null;
@@ -325,6 +329,40 @@ async function updateCommunityService(event) {
     if (nameElement) newNameValue = nameElement.value;
     if (addressElement) newAddressValue = addressElement.value;
 
+    // Validate at least one field is being updated
+    if (!newIDValue && !newNameValue && !newAddressValue) {
+        showNotification('Please select at least one field to update and provide a value', 'error');
+        return;
+    }
+
+    // Validate the fields that are being updated
+    const validations = {};
+    
+    if (newIDValue) {
+        validations['Service ID'] = {
+            isValid: isNotEmpty(newIDValue),
+            message: 'Service ID cannot be empty'
+        };
+    }
+    
+    if (newNameValue) {
+        validations['Service Name'] = {
+            isValid: isNotEmpty(newNameValue) && meetsMinLength(newNameValue, 2),
+            message: 'Service Name must be at least 2 characters long'
+        };
+    }
+    
+    if (newAddressValue) {
+        validations['Service Address'] = {
+            isValid: isNotEmpty(newAddressValue) && meetsMinLength(newAddressValue, 5),
+            message: 'Service Address must be at least 5 characters long'
+        };
+    }
+
+    if (!validateForm(validations)) {
+        return;
+    }
+
     const requestBody = {
         oldID: oldIDValue, 
         newID: newIDValue,
@@ -332,26 +370,36 @@ async function updateCommunityService(event) {
         newAddress: newAddressValue
     };
 
-    const response = await fetch('/update-community-service', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(requestBody)
-    });
+    try {
+        const response = await fetch('/update-community-service', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(requestBody)
+        });
 
-    const responseData = await response.json();
-    // const messageElement = document.getElementById('updateNameResultMsg');
+        const responseData = await response.json();
 
-    if (responseData.success) {
-        // messageElement.textContent = "Name updated successfully!";
-        fetchAndDisplayCommunityServices();
-    } else {
-        // messageElement.textContent = "Error updating name!";
+        if (responseData.success) {
+            showNotification('✓ Community Service updated successfully!', 'success');
+            fetchAndDisplayCommunityServices();
+            
+            // Clear form
+            document.getElementById('community-service-id-to-be-updated').value = '';
+            if (idElement) idElement.value = '';
+            if (nameElement) nameElement.value = '';
+            if (addressElement) addressElement.value = '';
+        } else {
+            showNotification('Error updating Community Service. The service may not exist.', 'error');
+        }
+    } catch (error) {
+        showNotification('Network error while updating Community Service', 'error');
+        console.error('Error:', error);
     }
 }
 
-// Inserts new records into the user table.
+// Inserts new records into the DonateTo table with validation
 async function insertDonateTo(event) {
     event.preventDefault();
 
@@ -362,30 +410,73 @@ async function insertDonateTo(event) {
     const quantityValue = document.getElementById('new-donate-to-quantity').value;
     const unitValue = document.getElementById('new-donate-to-unit').value;
 
-
-    const response = await fetch('/create-donate-to', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
+    // Validate fields
+    const validations = {
+        'Email': {
+            isValid: isValidEmail(emailValue),
+            message: 'Please enter a valid email address (e.g., user@example.com)'
         },
-        body: JSON.stringify({
-            userEmail: emailValue,
-            ingredientName: ingredientNameValue,
-            serviceID: communityServiceIDValue,
-            donationDate: dateValue,
-            quantity: quantityValue,
-            unit: unitValue
-        })
-    });
+        'Ingredient Name': {
+            isValid: isNotEmpty(ingredientNameValue) && meetsMinLength(ingredientNameValue, 2),
+            message: 'Ingredient name must be at least 2 characters long'
+        },
+        'Community Service ID': {
+            isValid: isNotEmpty(communityServiceIDValue),
+            message: 'Community Service ID is required'
+        },
+        'Date': {
+            isValid: isValidDateFormat(dateValue),
+            message: 'Date must be in DD-MMM-YYYY format (e.g., 03-OCT-2025)'
+        },
+        'Quantity': {
+            isValid: isPositiveNumber(quantityValue),
+            message: 'Quantity must be a positive number'
+        },
+        'Unit': {
+            isValid: isNotEmpty(unitValue) && /^[a-zA-Z]+$/.test(unitValue),
+            message: 'Unit must contain only letters (e.g., kg, lb, g)'
+        }
+    };
 
-    const responseData = await response.json();
-    // const messageElement = document.getElementById('insertResultMsg');
+    if (!validateForm(validations)) {
+        return;
+    }
 
-    if (responseData.success) {
-        // messageElement.textContent = "Data inserted successfully!";
-        fetchAndDisplayDonations();
-    } else {
-        // messageElement.textContent = "Error inserting data!";
+    try {
+        const response = await fetch('/create-donate-to', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                userEmail: emailValue,
+                ingredientName: ingredientNameValue,
+                serviceID: communityServiceIDValue,
+                donationDate: dateValue,
+                quantity: quantityValue,
+                unit: unitValue
+            })
+        });
+
+        const responseData = await response.json();
+
+        if (responseData.success) {
+            showNotification('Donation added successfully!', 'success');
+            fetchAndDisplayDonations();
+            
+            // Clear form
+            document.getElementById('new-donate-to-email').value = '';
+            document.getElementById('new-donate-to-ingredient').value = '';
+            document.getElementById('new-donate-to-id').value = '';
+            document.getElementById('new-donate-to-date').value = '';
+            document.getElementById('new-donate-to-quantity').value = '';
+            document.getElementById('new-donate-to-unit').value = '';
+        } else {
+            showNotification('Error adding donation. Please check that the user, ingredient, and community service exist.', 'error');
+        }
+    } catch (error) {
+        showNotification('Network error while adding donation', 'error');
+        console.error('Error:', error);
     }
 }
 

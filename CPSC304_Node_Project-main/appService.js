@@ -833,6 +833,120 @@ async function getJoinDonationService(conditions) {
     })
 }
 
+// DELETE FUNCTIONS
+
+async function deleteNutritionType(ingredientName) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `DELETE FROM NUTRITIONTYPES WHERE IngredientName=:ingredientName`,
+            [ingredientName],
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    });
+}
+
+async function deleteUtensil(name, material) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `DELETE FROM UTENSIL WHERE Name=:name AND Material=:material`,
+            [name, material],
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    });
+}
+
+async function deleteIngredient(name) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `DELETE FROM INGREDIENT WHERE Name=:name`,
+            [name],
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    });
+}
+
+async function deleteFood(name) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `DELETE FROM FOOD WHERE Name=:name`,
+            [name],
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    });
+}
+
+async function deleteRecipe(recipeID, foodName) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `DELETE FROM RECIPE WHERE RecipeID=:recipeID AND FoodName=:foodName`,
+            [recipeID, foodName],
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    });
+}
+
+async function deleteCommunityService(serviceID) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `DELETE FROM COMMUNITYSERVICE WHERE ServiceID=:serviceID`,
+            [serviceID],
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    });
+}
+
+async function deleteDonation(userEmail, ingredientName, serviceID) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `DELETE FROM DONATETO 
+             WHERE UserEmail=:userEmail 
+             AND IngredientName=:ingredientName 
+             AND ServiceID=:serviceID`,
+            [userEmail, ingredientName, serviceID],
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    });
+}
+
+// Add to module.exports at the bottom of appService.js:
+module.exports = {
+    // ... existing exports ...
+    deleteNutritionType,
+    deleteUtensil,
+    deleteIngredient,
+    deleteFood,
+    deleteRecipe,
+    deleteCommunityService,
+    deleteDonation
+};
 
 // QUERIES for grading 
 

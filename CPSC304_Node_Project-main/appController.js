@@ -140,6 +140,150 @@ router.post("/get-join-donation-and-community-service", async (req, res) => {
     res.json({data: tableContent});
 })
 
+// NUTRITION TYPES endpoints
+router.post("/create-nutrition-type", async (req, res) => {
+    const { ingredientName, fat, protein, carbohydrate, sodium, potassium } = req.body;
+    const insertResult = await appService.createNutritionType(
+        ingredientName, fat, protein, carbohydrate, sodium, potassium
+    );
+    if (insertResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+router.post("/delete-nutrition-type", async (req, res) => {
+    const { ingredientName } = req.body;
+    const deleteResult = await appService.deleteNutritionType(ingredientName);
+    if (deleteResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+// UTENSIL endpoints
+router.post("/create-utensil", async (req, res) => {
+    const { name, material, sustainable } = req.body;
+    const insertResult = await appService.createUtensil(name, material, sustainable);
+    if (insertResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+router.post("/delete-utensil", async (req, res) => {
+    const { name, material } = req.body;
+    const deleteResult = await appService.deleteUtensil(name, material);
+    if (deleteResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+router.get('/get-all-utensil', async (req, res) => {
+    const tableContent = await appService.getAllUtensil();
+    res.json({data: tableContent});
+});
+
+// STORE endpoints  
+router.post("/create-store", async (req, res) => {
+    const { storeName, address, contact } = req.body;
+    const insertResult = await appService.createStore(storeName, address, contact);
+    if (insertResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+// INGREDIENT endpoints
+router.post("/create-ingredient", async (req, res) => {
+    const { name, shelfLife } = req.body;
+    const insertResult = await appService.createIngredient(name, shelfLife);
+    if (insertResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+router.post("/delete-ingredient", async (req, res) => {
+    const { name } = req.body;
+    const deleteResult = await appService.deleteIngredient(name);
+    if (deleteResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+// FOOD endpoints
+router.post("/create-food", async (req, res) => {
+    const { name, origin, description } = req.body;
+    const insertResult = await appService.createFood(name, origin, description);
+    if (insertResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+router.post("/delete-food", async (req, res) => {
+    const { name } = req.body;
+    const deleteResult = await appService.deleteFood(name);
+    if (deleteResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+// RECIPE endpoints
+router.post("/create-recipe", async (req, res) => {
+    const { recipeID, foodName, instructions, difficulty } = req.body;
+    const insertResult = await appService.createRecipe(recipeID, foodName, instructions, difficulty);
+    if (insertResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+router.post("/delete-recipe", async (req, res) => {
+    const { recipeID, foodName } = req.body;
+    const deleteResult = await appService.deleteRecipe(recipeID, foodName);
+    if (deleteResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+// COMMUNITY SERVICE endpoints
+router.post("/create-community-service", async (req, res) => {
+    const { serviceID, name, address } = req.body;
+    const insertResult = await appService.createCommunityService(serviceID, name, address);
+    if (insertResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
+router.post("/delete-community-service", async (req, res) => {
+    const { serviceID } = req.body;
+    const deleteResult = await appService.deleteCommunityService(serviceID);
+    if (deleteResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
 // CPSC304 REQUIRED Grading Queries
 
 
