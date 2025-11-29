@@ -107,8 +107,6 @@ async function fetchAndDisplayNutritionsSelection() {
 
     const query = conditions.join(" ");
 
-    console.log(query)
-
     const tableElement = document.getElementById('list-nutrition-selection-table');
     const tableBody = tableElement.querySelector('tbody');
 

@@ -15,55 +15,6 @@ router.get('/check-db-connection', async (req, res) => {
     }
 });
 
-// router.get('/demotable', async (req, res) => {
-//     const tableContent = await appService.fetchDemotableFromDb();
-//     res.json({data: tableContent});
-// });
-
-// router.post("/initiate-demotable", async (req, res) => {
-//     const initiateResult = await appService.initiateDemotable();
-//     if (initiateResult) {
-//         res.json({ success: true });
-//     } else {
-//         res.status(500).json({ success: false });
-//     }
-// });
-
-// router.post("/insert-demotable", async (req, res) => {
-//     const { id, name } = req.body;
-//     const insertResult = await appService.insertDemotable(id, name);
-//     if (insertResult) {
-//         res.json({ success: true });
-//     } else {
-//         res.status(500).json({ success: false });
-//     }
-// });
-
-// router.post("/update-name-demotable", async (req, res) => {
-//     const { oldName, newName } = req.body;
-//     const updateResult = await appService.updateNameDemotable(oldName, newName);
-//     if (updateResult) {
-//         res.json({ success: true });
-//     } else {
-//         res.status(500).json({ success: false });
-//     }
-// });
-
-// router.get('/count-demotable', async (req, res) => {
-//     const tableCount = await appService.countDemotable();
-//     if (tableCount >= 0) {
-//         res.json({ 
-//             success: true,  
-//             count: tableCount
-//         });
-//     } else {
-//         res.status(500).json({ 
-//             success: false, 
-//             count: tableCount
-//         });
-//     }
-// });
-
 router.get('/get-all-users', async (req, res) => {
     const tableContent = await appService.getAllUsers();
     res.json({data: tableContent});
@@ -180,6 +131,12 @@ router.get("/get-store-projection", async (req, res) => {
     const variableArray = rawVariables.split(",").filter(v => v.trim() !== "");
     const projectionResult = await appService.getStoreProjection(variableArray);
     res.json({data: projectionResult});
+})
+
+router.post("/get-join-donation-and-community-service", async (req, res) => {
+    const { query } = req.body;
+    const tableContent = await appService.getJoinDonationService(query);
+    res.json({data: tableContent});
 })
 
 // CPSC304 REQUIRED Grading Queries

@@ -735,11 +735,35 @@ async function deleteStore(name, address) {
 async function getSelectionNutritionTypes(query) {
     return await withOracleDB(async (connection) => {
         const url = `SELECT IngredientName, FatInMg, ProteinInMg, SodiumInMg, CarbohydrateInMg, PotassiumInMg FROM NUTRITIONTYPES WHERE ${query}`;
-        console.log(url);
         const result = await connection.execute(
             url,
             [],
             { autoCommit: true }
+        )
+
+        return result.rows;
+    }).catch(() => {
+        return []
+    })
+}
+
+async function getJoinDonationService(query) {
+    return await withOracleDB(async (connection) => {
+        let url = '';
+        if (query) {
+            url = `
+            SELECT d.UserEmail, d.IngredientName, d.Quantity, d.Unit, s.ServiceID, s.Name AS ServiceName, s.Address AS ServiceAddress FROM DonateTo d JOIN CommunityService s ON d.ServiceID = s.ServiceID WHERE ${query}
+            `;
+        } else {
+            url = `
+            SELECT d.UserEmail, d.IngredientName, d.Quantity, d.Unit, s.ServiceID, s.Name AS ServiceName, s.Address AS ServiceAddress FROM DonateTo d JOIN CommunityService s ON d.ServiceID = s.ServiceID
+            `;
+        }
+        console.log(url);
+        const result = await connection.execute(
+            url,
+            [],
+            { autocommit: true }
         )
 
         return result.rows;
@@ -764,8 +788,7 @@ async function insertDonation(data) {
     );
 }
 
-// TODO
-// 2. UPDATE – update User Address (non-PK attribute)
+// 2. UPDATE – update CommunityService address (non-PK attribute)
 async function updateCommunityAddressQuery(id, newName) {
     return await withOracleDB(async (connection) => {
         const sql = `
@@ -777,8 +800,7 @@ async function updateCommunityAddressQuery(id, newName) {
     });
 }
 
-// TODO
-// 3. DELETE – delete one donation (composite PK)
+// 3. DELETE – delete one store (composite PK)
 async function deleteStoreQuery(storeName, storeAddress) {
     return await withOracleDB(async (connection) => {
         const sql = `
@@ -793,20 +815,7 @@ async function deleteStoreQuery(storeName, storeAddress) {
     });
 }
 
-// 4️. SELECTION – example: IngredientNutrition with complex WHERE
-async function selectIngredientsWithFilter(minQuantity, unit) {
-    return await withOracleDB(async (connection) => {
-        const sql = `
-            SELECT IngredientName, Quantity, Unit
-            FROM IngredientNutrition
-            WHERE Quantity > :minQuantity
-              AND Unit = :unit
-        `;
-        const result = await connection.execute(sql, { minQuantity, unit });
-        return result.rows;
-    });
-}
-
+// 4️. SELECTION – example: NutritionTypes with complex WHERE
 async function selectIngredientsWithNutrition(fatInMg, sodiumInMg) {
     return await withOracleDB(async (connection) => {
         const sql = `
@@ -982,12 +991,12 @@ module.exports = {
     getStoreProjection,
     deleteStore,
     getSelectionNutritionTypes,
+    getJoinDonationService,
 
     // rubric 1–6
     insertDonation,
     updateCommunityAddressQuery,
     deleteStoreQuery,
-    selectIngredientsWithFilter,
     selectIngredientsWithNutrition,
     projectStoresBasic,
     joinDonationsWithService,

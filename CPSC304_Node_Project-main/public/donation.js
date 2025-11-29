@@ -158,6 +158,96 @@ async function fetchAndDisplayCommunityServices() {
     });
 }
 
+function addCondition() {
+    const conditions = document.getElementById("list-nutrition-selection-conditions");
+
+    const div = document.createElement("div");
+    div.className = "condition-div";
+
+    div.innerHTML = `
+        <select class="attribute">
+            <option value="d.UserEmail">Email</option>
+            <option value="d.IngredientName">Ingredient name</option>
+            <option value="d.Quantity">Quantity</option>
+            <option value="d.Unit">Unit</option>
+            <option value="s.ServiceID">Community Service ID</option>
+            <option value="ServiceName">Community Service Name</option>
+            <option value="ServiceAddress">Community Service Address</option>
+        </select>
+
+        <select class="comparator">
+            <option value="=">=</option>
+            <option value=">">&gt;</option>
+            <option value="<">&lt;</option>
+            <option value=">=">&gt;=</option>
+            <option value="<=">&lt;=</option>
+        </select>
+
+        <input type="text" class="value">
+
+        <select class="logic">
+            <option value="AND">AND</option>
+            <option value="OR">OR</option>
+        </select>
+    `;
+
+    conditions.appendChild(div);
+}
+
+// Fetches data from the user table and displays it.
+async function fetchAndDisplayJoinDonationsAndCommunityServices() {
+    const conditionsDivs = document.querySelectorAll(".condition-div");
+
+    let conditions = [];
+
+    conditionsDivs.forEach((row, index) => {
+        const attribute = row.querySelector(".attribute").value;
+        const comparator = row.querySelector(".comparator").value;
+        const value = row.querySelector(".value").value;
+        let logic = row.querySelector(".logic").value;
+
+        if (index === conditionsDivs.length - 1) logic = "";
+
+        let formattedValue = value;
+
+        if (isNaN(value)) {
+            formattedValue = `'${value}'`;
+        }
+
+        conditions.push(`${attribute} ${comparator} ${formattedValue} ${logic}`);
+    })
+
+    let query = "";
+    if (conditions.length > 0) query = conditions.join(" ");
+
+    const tableElement = document.getElementById('list-join-donation-service-table');
+    const tableBody = tableElement.querySelector('tbody');
+
+    const response = await fetch('/get-join-donation-and-community-service', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({query})
+    });
+
+    const responseData = await response.json();
+    const demotableContent = responseData.data;
+
+    // Always clear old, already fetched data before new fetching process.
+    if (tableBody) {
+        tableBody.innerHTML = '';
+    }
+
+    demotableContent.forEach(user => {
+        const row = tableBody.insertRow();
+        user.forEach((field, index) => {
+            const cell = row.insertCell(index);
+            cell.textContent = field;
+        });
+    });
+}
+
 const checkID = document.getElementById("community-service-id-checkbox");
 const checkName = document.getElementById("community-service-name-checkbox");
 const checkAddress = document.getElementById("community-service-address-checkbox");
